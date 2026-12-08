@@ -60,9 +60,9 @@ export default function LogoField({ form, existingUrl = null }) {
 
     return (
         <div>
-            <span className="mb-1 block text-sm font-medium text-slate-600">Logo toko</span>
+            <span className="mb-1 block text-sm font-medium text-stone-600">Logo toko</span>
             <div className="flex items-center gap-4">
-                <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-dashed border-slate-300 bg-white">
+                <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-dashed border-stone-300 bg-white">
                     {previewUrl ? (
                         <img src={previewUrl} alt="Logo toko" className="h-full w-full object-contain p-1" />
                     ) : (
@@ -75,20 +75,20 @@ export default function LogoField({ form, existingUrl = null }) {
                         <button
                             type="button"
                             onClick={() => fileRef.current?.click()}
-                            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-50"
+                            className="rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm font-medium hover:bg-stone-50"
                         >
                             {previewUrl ? 'Ganti logo' : 'Unggah logo'}
                         </button>
                         {previewUrl && (
-                            <button type="button" onClick={removeLogo} className="text-sm text-red-500 hover:underline">
+                            <button type="button" onClick={removeLogo} className="text-sm text-rust hover:underline">
                                 Hapus
                             </button>
                         )}
                     </div>
-                    <p className="text-xs text-slate-400">Tampil di header, menu samping, dan halaman login. PNG berlatar transparan paling bagus.</p>
+                    <p className="text-xs text-stone-500">Tampil di header, menu samping, dan halaman login. PNG berlatar transparan paling bagus.</p>
                 </div>
             </div>
-            {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
+            {error && <p className="mt-1 text-xs text-rust">{error}</p>}
         </div>
     );
 }

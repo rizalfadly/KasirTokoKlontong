@@ -10,7 +10,7 @@ const MODES = [
 ];
 
 const inputCls =
-    'rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100';
+    'rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm outline-none focus:border-yolk/50 focus:ring-4 focus:ring-yolk/40';
 
 // path: alamat halaman, period: {mode, value, label} dari server,
 // extra: isian filter lain yang harus ikut terkirim (mis. kata pencarian)
@@ -33,13 +33,13 @@ export default function PeriodFilter({ path, period, extra = {} }) {
 
     const tab = (active) =>
         'rounded-lg px-3.5 py-2 text-sm font-medium transition ' +
-        (active ? 'bg-white text-orange-600 shadow-sm' : 'text-slate-500 hover:text-slate-800');
+        (active ? 'bg-white text-ink shadow-sm' : 'text-stone-500 hover:text-ink');
 
-    const arrow = 'rounded-xl border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50';
+    const arrow = 'rounded-xl border border-stone-200 bg-white p-2 text-stone-600 hover:bg-stone-50';
 
     return (
         <div className="flex flex-wrap items-center gap-3">
-            <div className="flex rounded-xl bg-slate-100 p-1">
+            <div className="flex rounded-xl bg-stone-100 p-1">
                 {MODES.map((m) => (
                     <button key={m.key} type="button" onClick={() => pick(m.key)} className={tab(mode === m.key)}>
                         {m.label}
@@ -70,7 +70,7 @@ export default function PeriodFilter({ path, period, extra = {} }) {
                         />
                     )}
                     {mode === 'tahunan' && (
-                        <span className="min-w-24 rounded-xl border border-slate-200 bg-white px-4 py-2 text-center text-sm font-semibold">
+                        <span className="min-w-24 rounded-xl border border-stone-200 bg-white px-4 py-2 text-center text-sm font-semibold">
                             {value}
                         </span>
                     )}

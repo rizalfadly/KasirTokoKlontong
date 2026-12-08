@@ -4,11 +4,11 @@ function Step({ url, children }) {
     const base = 'rounded-lg border px-3 py-1.5 text-sm font-medium transition ';
 
     return url ? (
-        <Link href={url} preserveState className={base + 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}>
+        <Link href={url} preserveState className={base + 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'}>
             {children}
         </Link>
     ) : (
-        <span className={base + 'cursor-not-allowed border-slate-100 bg-slate-50 text-slate-300'}>{children}</span>
+        <span className={base + 'cursor-not-allowed border-stone-200 bg-stone-50 text-stone-400'}>{children}</span>
     );
 }
 
@@ -17,7 +17,7 @@ export default function Pager({ paginator, noun = 'data' }) {
     if (!paginator || paginator.total === 0) return null;
 
     return (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-500 print:hidden">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-stone-500 print:hidden">
             <span>
                 Menampilkan {paginator.from}–{paginator.to} dari {paginator.total} {noun}
             </span>

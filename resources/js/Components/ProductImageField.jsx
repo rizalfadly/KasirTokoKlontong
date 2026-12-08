@@ -51,8 +51,8 @@ export default function ProductImageField({ form, existingUrl = null }) {
     }
 
     return (
-        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-            <span className="mb-2 block text-sm font-medium text-slate-600">Gambar produk</span>
+        <div className="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
+            <span className="mb-2 block text-sm font-medium text-stone-600">Gambar produk</span>
 
             <div className="flex items-center gap-4">
                 <ProductThumb
@@ -67,30 +67,30 @@ export default function ProductImageField({ form, existingUrl = null }) {
                         <button
                             type="button"
                             onClick={() => fileRef.current?.click()}
-                            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-50"
+                            className="rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm font-medium hover:bg-stone-50"
                         >
                             {previewUrl ? 'Ganti foto' : 'Unggah foto'}
                         </button>
                         {previewUrl && (
-                            <button type="button" onClick={removePhoto} className="text-sm text-red-500 hover:underline">
+                            <button type="button" onClick={removePhoto} className="text-sm text-rust hover:underline">
                                 Hapus foto
                             </button>
                         )}
                     </div>
-                    <p className="text-xs text-slate-400">Foto otomatis dipotong persegi dan dikecilkan.</p>
+                    <p className="text-xs text-stone-500">Foto otomatis dipotong persegi dan dikecilkan.</p>
                 </div>
             </div>
 
-            {error && <p className="mt-2 text-xs text-red-600">{error}</p>}
+            {error && <p className="mt-2 text-xs text-rust">{error}</p>}
 
             {/* Ikon (dipakai kalau tidak ada foto) */}
             <div className="mt-4">
                 <div className="mb-1.5 flex items-center justify-between">
-                    <span className="text-sm font-medium text-slate-600">Atau pilih ikon</span>
+                    <span className="text-sm font-medium text-stone-600">Atau pilih ikon</span>
                     <button
                         type="button"
                         onClick={() => setData({ ...data, icon: '' })}
-                        className={'text-xs ' + (!data.icon ? 'font-semibold text-orange-600' : 'text-slate-500 hover:text-orange-600')}
+                        className={'text-xs ' + (!data.icon ? 'font-semibold text-ink' : 'text-stone-500 hover:text-ink')}
                     >
                         Otomatis dari nama ({guessIcon(data.name)})
                     </button>
@@ -104,8 +104,8 @@ export default function ProductImageField({ form, existingUrl = null }) {
                             className={
                                 'flex h-9 w-9 items-center justify-center rounded-lg border text-lg transition ' +
                                 (data.icon === ic
-                                    ? 'border-orange-400 bg-orange-100 ring-2 ring-orange-200'
-                                    : 'border-slate-200 bg-white hover:bg-amber-50')
+                                    ? 'border-yolk/50 bg-yolk/25 ring-2 ring-yolk/40'
+                                    : 'border-stone-200 bg-white hover:bg-yolk/25')
                             }
                         >
                             {ic}

@@ -12,8 +12,14 @@ export default {
 
     theme: {
         extend: {
+            colors: {
+                ink: '#1B2420',   // hijau-hitam tinta: teks, panel gelap
+                yolk: { DEFAULT: '#F5B82E', dark: '#E8A91A' }, // kuning telur: aksi utama
+                paper: '#F6F6F2', // putih tulang: latar halaman
+                rust: '#B8321F',  // khusus error / bahaya
+            },
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['"Bricolage Grotesque"', 'Figtree', ...defaultTheme.fontFamily.sans],
             },
         },
     },

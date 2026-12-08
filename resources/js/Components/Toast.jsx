@@ -5,10 +5,10 @@ import { AlertTriangle, CheckCircle2, Info, X, XCircle } from 'lucide-react';
 const ToastContext = createContext(null);
 
 const TONES = {
-    success: { icon: CheckCircle2, box: 'border-emerald-200 bg-emerald-50 text-emerald-800', ic: 'text-emerald-600', ms: 4000 },
-    error: { icon: XCircle, box: 'border-red-200 bg-red-50 text-red-800', ic: 'text-red-600', ms: 6000 },
-    warning: { icon: AlertTriangle, box: 'border-amber-200 bg-amber-50 text-amber-800', ic: 'text-amber-600', ms: 5000 },
-    info: { icon: Info, box: 'border-sky-200 bg-sky-50 text-sky-800', ic: 'text-sky-600', ms: 4000 },
+    success: { icon: CheckCircle2, box: 'border-ink bg-ink text-paper', ic: 'text-yolk', ms: 4000 },
+    error: { icon: XCircle, box: 'border-rust/40 bg-rust/10 text-rust', ic: 'text-rust', ms: 6000 },
+    warning: { icon: AlertTriangle, box: 'border-yolk/50 bg-yolk/25 text-ink', ic: 'text-ink', ms: 5000 },
+    info: { icon: Info, box: 'border-stone-300 bg-white text-ink', ic: 'text-ink', ms: 4000 },
 };
 
 export function ToastProvider({ children }) {
@@ -44,12 +44,12 @@ export function ToastProvider({ children }) {
                     return (
                         <div
                             key={t.id}
-                            role="status"
-                            className={'pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl border p-3.5 shadow-lg ' + tone.box}
+                            role={t.tone === 'error' ? 'alert' : 'status'}
+                            className={'pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-xl border-2 p-3.5 ' + tone.box}
                         >
                             <tone.icon className={'mt-0.5 h-5 w-5 shrink-0 ' + tone.ic} />
-                            <p className="min-w-0 flex-1 text-sm font-medium">{t.message}</p>
-                            <button onClick={() => dismiss(t.id)} aria-label="Tutup" className="rounded-md p-0.5 opacity-60 hover:opacity-100">
+                            <p className="min-w-0 flex-1 text-base font-medium">{t.message}</p>
+                            <button type="button" onClick={() => dismiss(t.id)} aria-label="Tutup pesan" className="-m-1 rounded-lg p-2 opacity-70 hover:opacity-100">
                                 <X className="h-4 w-4" />
                             </button>
                         </div>

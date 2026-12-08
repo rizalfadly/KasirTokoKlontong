@@ -1,7 +1,13 @@
-import { CheckCircle2, CreditCard, ChevronDown, Store } from 'lucide-react';
+import { CheckCircle2, CreditCard, ChevronDown, LoaderCircle, TriangleAlert } from 'lucide-react';
 import { rp } from '../../lib/format';
 import { CHANNELS, METHODS, PAY_LABEL } from './constants';
 import { useState } from 'react';
+
+/* Palet: ink #1B2420, yolk #F5B82E, paper #F6F6F2, rust #B8321F */
+
+const focusRing = 'outline-none focus-visible:ring-4 focus-visible:ring-[#F5B82E]/60';
+const selectCls =
+    'h-11 w-full rounded-xl border-2 border-stone-300 bg-white px-3 text-sm font-medium outline-none focus:border-[#1B2420] focus:ring-4 focus:ring-[#F5B82E]/40';
 
 export default function PaymentPanel({
     total, count, channel, setChannel, method, setMethod,
@@ -10,57 +16,51 @@ export default function PaymentPanel({
 }) {
     const [showOptions, setShowOptions] = useState(false);
     const quick = [
-        { label: 'Uang Pas', value: total },
+        { label: 'Uang pas', value: total },
         { label: '20rb', value: 20000 },
         { label: '50rb', value: 50000 },
         { label: '100rb', value: 100000 },
     ];
 
-    const currentChannelLabel = CHANNELS.find(c => c.key === channel)?.label ?? 'Offline';
-    const currentMethodLabel = METHODS.find(m => m.key === method)?.label ?? 'Tunai';
+    const currentChannelLabel = CHANNELS.find((c) => c.key === channel)?.label ?? 'Offline';
+    const currentMethodLabel = METHODS.find((m) => m.key === method)?.label ?? 'Tunai';
+    const error = errors.items || errors.paid || errors.channel || errors.payment_method;
+    const short = paid && change < 0;
 
     return (
-        <div className="space-y-2 pt-1 shrink-0 bg-white/5">
-            
-            {/* Ringkasan Total & Status Cepat (Bisa diklik untuk ubah channel/metode jika darurat) */}
-            <div className="flex items-center justify-between rounded-2xl bg-gradient-to-r from-slate-900 to-indigo-950 px-4 py-3 text-white shadow-md">
+        <div className="shrink-0 space-y-3 pt-1 text-[#1B2420]">
+            {/* Total + ringkasan channel/metode (bisa diklik untuk mengubah) */}
+            <div className="flex flex-col gap-2 rounded-2xl bg-[#1B2420] px-4 py-3 text-[#F6F6F2] min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between">
                 <div>
-                    <div className="text-[10px] font-medium text-slate-400">Total Pembayaran ({count} item)</div>
-                    <div className="text-lg font-black text-amber-300">{rp(total)}</div>
+                    <div className="whitespace-nowrap text-sm text-stone-300">Total ({count} item)</div>
+                    <div className="text-2xl font-extrabold tracking-tight text-[#F5B82E] lg:text-xl">{rp(total)}</div>
                 </div>
                 <button
                     type="button"
-                    onClick={() => setShowOptions(!showOptions)}
-                    className="flex items-center gap-1.5 rounded-xl bg-white/10 px-2.5 py-1.5 text-[11px] font-bold text-indigo-200 hover:bg-white/20 transition-colors"
+                    onClick={() => setShowOptions((s) => !s)}
+                    aria-expanded={showOptions}
+                    aria-controls="payment-options"
+                    className={`flex min-h-10 items-center justify-between gap-1.5 rounded-xl bg-white/10 px-3 text-sm font-bold lg:min-h-9 lg:text-xs transition hover:bg-white/20 ${focusRing}`}
                 >
-                    <span>{currentChannelLabel} • {currentMethodLabel}</span>
-                    <ChevronDown className={`h-3.5 w-3.5 transition-transform ${showOptions ? 'rotate-180' : ''}`} />
+                    {currentChannelLabel}, {currentMethodLabel}
+                    <ChevronDown className={`h-4 w-4 transition-transform ${showOptions ? 'rotate-180' : ''}`} />
                 </button>
             </div>
 
-            {/* Panel Pilihan Asal & Metode (Tersembunyi secara default agar keranjang luas, muncul jika tombol panah di atas diklik) */}
             {showOptions && (
-                <div className="grid grid-cols-2 gap-2 rounded-2xl bg-slate-50 border border-slate-200 p-2.5 animate-in fade-in duration-200">
-                    <div>
-                        <label className="block mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Asal Penjualan</label>
-                        <select
-                            value={channel}
-                            onChange={(e) => setChannel(e.target.value)}
-                            className="w-full rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800 outline-none focus:border-indigo-500 shadow-sm"
-                        >
+                <div id="payment-options" className="grid grid-cols-2 gap-3 rounded-2xl border border-stone-200 bg-white p-3">
+                    <div className="space-y-1">
+                        <label htmlFor="pay-channel" className="block text-sm font-bold">Asal penjualan</label>
+                        <select id="pay-channel" value={channel} onChange={(e) => setChannel(e.target.value)} className={selectCls}>
                             {CHANNELS.map((c) => (
                                 <option key={c.key} value={c.key}>{c.label}</option>
                             ))}
                         </select>
                     </div>
                     {(channel === 'offline' || grosir) && (
-                        <div>
-                            <label className="block mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Metode Bayar</label>
-                            <select
-                                value={method}
-                                onChange={(e) => setMethod(e.target.value)}
-                                className="w-full rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800 outline-none focus:border-indigo-500 shadow-sm"
-                            >
+                        <div className="space-y-1">
+                            <label htmlFor="pay-method" className="block text-sm font-bold">Metode bayar</label>
+                            <select id="pay-method" value={method} onChange={(e) => setMethod(e.target.value)} className={selectCls}>
                                 {METHODS.map((m) => (
                                     <option key={m.key} value={m.key}>{m.label}</option>
                                 ))}
@@ -70,75 +70,89 @@ export default function PaymentPanel({
                 </div>
             )}
 
-            {/* Input Pembayaran Tunai (Hanya muncul jika kasir pilih Tunai) */}
             {needsCash ? (
-                <div className="space-y-2 rounded-2xl border border-indigo-100 bg-indigo-50/40 p-2.5">
-                    <div className="flex items-center gap-2">
-                        <div className="flex-1">
-                            <label className="block mb-0.5 text-[10px] font-bold text-slate-700">Nominal Uang Diterima</label>
+                <div className="space-y-3 rounded-2xl border border-stone-200 bg-white p-3">
+                    <div className="flex items-end gap-3">
+                        <div className="flex-1 space-y-1">
+                            <label htmlFor="pay-paid" className="block text-sm font-bold">Uang diterima</label>
                             <div className="relative">
-                                <span className="absolute left-2.5 top-1/2 -translate-y-1/2 font-bold text-slate-400 text-xs">Rp</span>
+                                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-stone-500">Rp</span>
                                 <input
+                                    id="pay-paid"
                                     type="number"
-                                    className="w-full rounded-xl border border-slate-200 bg-white pl-8 pr-2 py-1.5 text-sm font-black text-slate-800 outline-none focus:border-indigo-500 shadow-inner"
+                                    inputMode="numeric"
+                                    min="0"
+                                    autoComplete="off"
                                     placeholder="0"
                                     value={paid}
                                     onChange={(e) => setPaid(e.target.value)}
+                                    aria-invalid={!!errors.paid}
+                                    className="h-12 w-full rounded-xl border-2 border-stone-300 bg-white pl-10 pr-3 text-lg font-extrabold tabular-nums lg:h-10 lg:text-base outline-none focus:border-[#1B2420] focus:ring-4 focus:ring-[#F5B82E]/40"
                                 />
                             </div>
                         </div>
-                        {/* Info Kembalian */}
-                        <div className="w-32 text-right">
-                            <span className="block text-[10px] font-bold uppercase text-slate-400">
-                                {paid && change < 0 ? 'Kurang' : 'Kembali'}
-                            </span>
-                            <span className={`text-xs font-black ${paid && change < 0 ? 'text-rose-600' : 'text-emerald-600'}`}>
+                        <div className="w-32 text-right" aria-live="polite">
+                            <div className="text-sm text-stone-600">{short ? 'Kurang' : 'Kembali'}</div>
+                            <div className={`text-lg font-extrabold tabular-nums lg:text-base ${short ? 'text-[#B8321F]' : ''}`}>
                                 {paid ? rp(Math.abs(change)) : 'Rp 0'}
-                            </span>
+                            </div>
                         </div>
                     </div>
 
-                    {/* Tombol Uang Cepat (Quick Cash) */}
                     {count > 0 && (
-                        <div className="flex gap-1">
-                            {quick.map((q) => (
-                                <button
-                                    key={q.label}
-                                    type="button"
-                                    onClick={() => setPaid(String(q.value))}
-                                    className="flex-1 rounded-lg bg-white border border-slate-200 py-1 text-[10px] font-extrabold text-indigo-700 shadow-sm hover:bg-indigo-50 transition-colors"
-                                >
-                                    {q.label}
-                                </button>
-                            ))}
+                        <div className="grid grid-cols-2 gap-2 min-[400px]:grid-cols-4">
+                            {quick.map((q) => {
+                                const active = paid === String(q.value);
+                                return (
+                                    <button
+                                        key={q.label}
+                                        type="button"
+                                        onClick={() => setPaid(String(q.value))}
+                                        aria-pressed={active}
+                                        className={`min-h-11 whitespace-nowrap rounded-xl border-2 px-1 text-sm font-bold transition lg:min-h-9 lg:text-xs ${focusRing} ${
+                                            active
+                                                ? 'border-[#1B2420] bg-[#1B2420] text-[#F6F6F2]'
+                                                : 'border-stone-300 bg-white hover:border-[#1B2420]'
+                                        }`}
+                                    >
+                                        {q.label}
+                                    </button>
+                                );
+                            })}
                         </div>
                     )}
                 </div>
             ) : (
-                <div className="rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-[10px] font-semibold text-sky-800 flex items-center gap-2">
-                    <CreditCard className="h-3.5 w-3.5 shrink-0 text-sky-600" />
-                    <span>Bayar via <b>{PAY_LABEL[effectiveMethod]}</b> sebesar <b>{rp(total)}</b>.</span>
+                <div className="flex items-center gap-2.5 rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm">
+                    <CreditCard className="h-5 w-5 shrink-0" />
+                    <span>
+                        Bayar lewat <b>{PAY_LABEL[effectiveMethod]}</b> sebesar <b>{rp(total)}</b>.
+                    </span>
                 </div>
             )}
 
-            {/* Pesan Error Validasi */}
-            {(errors.items || errors.paid || errors.channel || errors.payment_method) && (
-                <p className="text-[10px] font-bold text-rose-600">⚠️ {errors.items || errors.paid || errors.channel || errors.payment_method}</p>
+            {error && (
+                <p role="alert" className="flex items-start gap-1.5 text-sm font-medium text-[#B8321F]">
+                    <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />
+                    <span>{error}</span>
+                </p>
             )}
 
-            {/* Tombol Eksekusi Bayar / Checkout */}
             <button
                 type="button"
                 onClick={onCheckout}
                 disabled={!canPay}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-blue-600 py-3 text-xs font-black text-white shadow-lg shadow-indigo-500/25 transition-all hover:scale-[1.01] disabled:opacity-40"
+                className={`flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#F5B82E] text-base font-bold text-[#1B2420] lg:h-12 lg:text-sm transition hover:bg-[#E8A91A] active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-stone-200 disabled:text-stone-500 ${focusRing}`}
             >
                 {processing ? (
-                    <span className="animate-pulse">Memproses...</span>
+                    <>
+                        <LoaderCircle className="h-5 w-5 animate-spin motion-reduce:animate-none" />
+                        Memproses...
+                    </>
                 ) : (
                     <>
-                        <CheckCircle2 className="h-4 w-4 text-amber-300" />
-                        <span>Selesaikan Pembayaran ({rp(total)})</span>
+                        <CheckCircle2 className="h-5 w-5" />
+                        Bayar {rp(total)}
                     </>
                 )}
             </button>

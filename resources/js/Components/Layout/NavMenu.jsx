@@ -62,17 +62,17 @@ export default function NavMenu({ sections, onNavigate, minimized = false }) {
                                 onClick={onNavigate}
                                 title={minimized ? s.label : undefined}
                                 className={
-                                    'flex w-full items-center gap-3 rounded-2xl py-3 text-sm font-bold transition-all duration-300 ' +
+                                    'flex w-full items-center gap-3 rounded-xl py-3 text-sm font-bold transition-colors duration-200 ' +
                                     (minimized ? 'justify-center px-2' : 'px-4') + ' ' +
                                     (isActive
-                                        ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/25'
-                                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900')
+                                        ? 'bg-ink text-paper'
+                                        : 'text-stone-700 hover:bg-stone-200/70 hover:text-ink')
                                 }
                             >
-                                <s.icon className={`h-5 w-5 shrink-0 transition-transform duration-300 ${isActive ? 'scale-110' : ''}`} />
+                                <s.icon className="h-5 w-5 shrink-0" />
                                 {!minimized && <span className="tracking-tight truncate">{s.label}</span>}
                             </Link>
-                            {idx === 0 && <hr className={`my-3 border-slate-200/85 ${minimized ? 'mx-1' : 'mx-2'}`} />}
+                            {idx === 0 && <hr className={`my-3 border-stone-300 ${minimized ? 'mx-1' : 'mx-2'}`} />}
                         </div>
                     );
                 }
@@ -97,21 +97,21 @@ export default function NavMenu({ sections, onNavigate, minimized = false }) {
                             }
                             title={minimized ? s.group : undefined}
                             className={
-                                'flex w-full items-center gap-3 rounded-2xl py-3 text-sm font-bold transition-all duration-300 ' +
+                                'flex w-full items-center gap-3 rounded-xl py-3 text-sm font-bold transition-colors duration-200 ' +
                                 (minimized ? 'justify-center px-2' : 'px-4') + ' ' +
                                 (highlighted
-                                    ? 'bg-indigo-50 text-indigo-700 shadow-sm border border-indigo-100/60'
-                                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900')
+                                    ? 'bg-stone-200 text-ink'
+                                    : 'text-stone-700 hover:bg-stone-200/70 hover:text-ink')
                             }
                         >
-                            <s.icon className={`h-5 w-5 shrink-0 ${hasActive || flyoutOpen ? 'text-indigo-600' : 'text-slate-400'}`} />
+                            <s.icon className={`h-5 w-5 shrink-0 ${hasActive || flyoutOpen ? 'text-ink' : 'text-stone-500'}`} />
                             {!minimized && (
                                 <>
                                     <span className="flex-1 text-left tracking-tight truncate">{s.group}</span>
                                     <ChevronDown
                                         className={
-                                            'h-4 w-4 shrink-0 text-slate-400 transition-transform duration-300 ' +
-                                            (expanded ? 'rotate-180 text-indigo-600' : '')
+                                            'h-4 w-4 shrink-0 text-stone-500 transition-transform duration-300 ' +
+                                            (expanded ? 'rotate-180 text-ink' : '')
                                         }
                                     />
                                 </>
@@ -127,7 +127,7 @@ export default function NavMenu({ sections, onNavigate, minimized = false }) {
                                 }
                             >
                                 <div className="overflow-hidden">
-                                    <div className="ml-5 space-y-1 border-l-2 border-indigo-100 py-1.5 pl-3">
+                                    <div className="ml-5 space-y-1 border-l-2 border-stone-300 py-1.5 pl-3">
                                         {s.items.map((i) => {
                                             const isItemActive = active(i.href);
                                             return (
@@ -137,13 +137,13 @@ export default function NavMenu({ sections, onNavigate, minimized = false }) {
                                                     tabIndex={expanded ? 0 : -1}
                                                     onClick={onNavigate}
                                                     className={
-                                                        'flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all duration-200 ' +
+                                                        'flex items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ' +
                                                         (isItemActive
-                                                            ? 'bg-indigo-50 text-indigo-700 font-bold shadow-sm'
-                                                            : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900')
+                                                            ? 'bg-yolk/30 text-ink font-bold'
+                                                            : 'text-stone-700 hover:bg-stone-200/70 hover:text-ink')
                                                     }
                                                 >
-                                                    <i.icon className={`h-4 w-4 shrink-0 ${isItemActive ? 'text-indigo-600' : 'text-slate-400'}`} />
+                                                    <i.icon className={`h-4 w-4 shrink-0 ${isItemActive ? 'text-ink' : 'text-stone-500'}`} />
                                                     <span className="truncate">{i.label}</span>
                                                 </Link>
                                             );
@@ -160,9 +160,9 @@ export default function NavMenu({ sections, onNavigate, minimized = false }) {
                                     ref={flyoutRef}
                                     role="menu"
                                     style={{ position: 'fixed', top: flyout.top, left: flyout.left }}
-                                    className="z-50 w-56 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-900/10"
+                                    className="z-50 w-56 rounded-xl border border-stone-300 bg-white p-2 shadow-lg"
                                 >
-                                    <p className="px-3 pb-1 pt-1 text-xs font-bold uppercase tracking-wide text-slate-400">
+                                    <p className="px-3 pb-1 pt-1 text-sm font-bold text-stone-600">
                                         {s.group}
                                     </p>
                                     {s.items.map((i) => {
@@ -177,13 +177,13 @@ export default function NavMenu({ sections, onNavigate, minimized = false }) {
                                                     onNavigate?.();
                                                 }}
                                                 className={
-                                                    'flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all ' +
+                                                    'flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ' +
                                                     (isItemActive
-                                                        ? 'bg-indigo-50 text-indigo-700'
-                                                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900')
+                                                        ? 'bg-yolk/30 text-ink font-bold'
+                                                        : 'text-stone-700 hover:bg-stone-200/70 hover:text-ink')
                                                 }
                                             >
-                                                <i.icon className={`h-4 w-4 shrink-0 ${isItemActive ? 'text-indigo-600' : 'text-slate-400'}`} />
+                                                <i.icon className={`h-4 w-4 shrink-0 ${isItemActive ? 'text-ink' : 'text-stone-500'}`} />
                                                 <span className="truncate">{i.label}</span>
                                             </Link>
                                         );

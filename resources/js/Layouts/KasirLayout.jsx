@@ -1,7 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import { useState } from 'react';
-import { LogIn, Menu } from 'lucide-react'; // Tambahkan icon Menu
-import Background from '../Components/Layout/Background';
+import { LogIn, Menu } from 'lucide-react';
 import Brand from '../Components/Layout/Brand';
 import MobileNav from '../Components/Layout/MobileNav';
 import NotificationBell from '../Components/Layout/NotificationBell';
@@ -11,8 +10,11 @@ import { DialogProvider } from '../Components/Dialog';
 import { FlashToasts, ToastProvider } from '../Components/Toast';
 import IdleLogout from '../Components/Layout/IdleLogout';
 
+/* Palet sama dengan halaman Masuk: ink #1B2420, yolk #F5B82E, paper #F6F6F2 */
 const shell =
-    'relative isolate min-h-screen bg-gradient-to-br from-indigo-50/60 via-slate-50 to-orange-50/60 text-slate-800 antialiased selection:bg-indigo-500 selection:text-white';
+    'relative min-h-screen bg-[#F6F6F2] text-[#1B2420] antialiased selection:bg-[#F5B82E] selection:text-[#1B2420]';
+
+const focusRing = 'outline-none focus-visible:ring-4 focus-visible:ring-[#F5B82E]/60';
 
 export default function KasirLayout({ children }) {
     const user = usePage().props.auth?.user;
@@ -22,73 +24,67 @@ export default function KasirLayout({ children }) {
     if (!user) {
         return (
             <div className={shell}>
-                <Background />
-                <header className="sticky top-0 z-20 border-b border-white/20 bg-transparent backdrop-blur-md">
-                    <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 md:px-8">
+                <header className="sticky top-0 z-20 border-b border-stone-200 bg-[#F6F6F2]">
+                    <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-8">
                         <Brand />
                         <Link
                             href="/login"
-                            className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-blue-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-500/25 transition-all duration-300 hover:scale-105 hover:shadow-indigo-500/40"
+                            className={`inline-flex h-11 items-center gap-2 rounded-xl bg-[#F5B82E] px-5 text-sm font-bold text-[#1B2420] transition hover:bg-[#E8A91A] ${focusRing}`}
                         >
                             <LogIn className="h-4 w-4" />
-                            <span>Masuk</span>
+                            Masuk
                         </Link>
                     </div>
                 </header>
-                <main className="relative z-10">{children}</main>
+                <main>{children}</main>
             </div>
         );
     }
 
     const sections = menuFor(user.role);
     const canNotify = ['owner', 'admin', 'kasir'].includes(user.role);
+    const canIdleLogout = ['owner', 'admin'].includes(user.role);
 
     return (
         <DialogProvider>
             <ToastProvider>
                 <FlashToasts />
-                    {['owner', 'admin'].includes(user.role) && <IdleLogout minutes={30} warnSeconds={60} />}
-                    <div className={shell}>
-                    <Background />
-                    
-                    <Sidebar 
-                        user={user} 
-                        sections={sections} 
-                        isCollapsed={isCollapsed} 
-                    />
+                {canIdleLogout && <IdleLogout minutes={30} warnSeconds={60} />}
 
-            <div className={`transition-all duration-300 ${isCollapsed ? 'lg:pl-20' : 'lg:pl-64'} print:pl-0`}>
-                {/* Header Atas */}
-                <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 px-4 md:px-8 print:hidden bg-transparent">
-                    <div className="flex items-center gap-3">
-                        {/* Tombol Garis Tiga di Pojok Kiri Atas khusus Desktop */}
-                        <button
-                            type="button"
-                            onClick={() => setIsCollapsed(!isCollapsed)}
-                            className="hidden lg:flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-slate-200/80 bg-white/80 backdrop-blur-md text-slate-600 shadow-sm transition-all hover:bg-indigo-50 hover:text-indigo-600 cursor-pointer"
-                            title={isCollapsed ? "Perbesar Sidebar" : "Kecilkan Sidebar"}
-                        >
-                            <Menu className="h-5 w-5" />
-                        </button>
+                <div className={shell}>
+                    <Sidebar user={user} sections={sections} isCollapsed={isCollapsed} />
 
-                        <div className="min-w-0 lg:hidden">
-                            <Brand />
-                        </div>
+                    <div className={`transition-[padding] duration-300 ${isCollapsed ? 'lg:pl-20' : 'lg:pl-64'} print:pl-0`}>
+                        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-stone-200 bg-[#F6F6F2] px-4 md:px-8 print:hidden">
+                            <div className="flex items-center gap-3">
+                                <button
+                                    type="button"
+                                    onClick={() => setIsCollapsed((c) => !c)}
+                                    aria-label={isCollapsed ? 'Perbesar menu samping' : 'Kecilkan menu samping'}
+                                    aria-expanded={!isCollapsed}
+                                    className={`hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-stone-300 bg-white text-stone-600 transition hover:bg-stone-100 hover:text-[#1B2420] lg:flex ${focusRing}`}
+                                >
+                                    <Menu className="h-5 w-5" />
+                                </button>
+
+                                <div className="min-w-0 lg:hidden">
+                                    <Brand />
+                                </div>
+                            </div>
+
+                            {canNotify && (
+                                <div className="ml-auto">
+                                    <NotificationBell />
+                                </div>
+                            )}
+                        </header>
+
+                        <main className="pb-24 lg:pb-8">{children}</main>
                     </div>
 
-                    {canNotify && (
-                        <div className="ml-auto flex items-center gap-3 rounded-2xl bg-white/40 backdrop-blur-md border border-white/40 px-1 py-1 shadow-sm">
-                            <NotificationBell />
-                        </div>
-                    )}
-                </header>
-
-                <main className="relative z-10 pb-24 lg:pb-8">{children}</main>
-            </div>
-
-            <MobileNav user={user} sections={sections} />
-        </div>
-        </ToastProvider>
-    </DialogProvider>
+                    <MobileNav user={user} sections={sections} />
+                </div>
+            </ToastProvider>
+        </DialogProvider>
     );
 }

@@ -107,23 +107,23 @@ export default function IdleLogout({ minutes = 30, warnSeconds = 60 }) {
     if (secondsLeft === null) return null;
 
     return (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/70 backdrop-blur-md p-4 print:hidden">
-            <div className="w-full max-w-sm space-y-5 rounded-3xl border border-white/80 bg-white p-6 shadow-2xl">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/70 p-4 print:hidden">
+            <div className="w-full max-w-sm space-y-5 rounded-2xl border border-white/80 bg-white p-6 ">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-yolk/25 text-ink">
                     <Clock className="h-6 w-6" />
                 </div>
                 <div>
-                    <h2 className="text-lg font-black text-slate-900">Masih di sana?</h2>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-500">
+                    <h2 className="text-lg font-extrabold text-ink">Masih di sana?</h2>
+                    <p className="mt-1 text-sm leading-relaxed text-stone-500">
                         Tidak ada aktivitas beberapa saat. Demi keamanan, akun akan keluar otomatis dalam{' '}
-                        <b className="text-slate-800">{secondsLeft} detik</b>.
+                        <b className="text-ink">{secondsLeft} detik</b>.
                     </p>
                 </div>
                 <div className="flex gap-3">
                     <button
                         type="button"
                         onClick={logout}
-                        className="flex flex-1 items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-100"
+                        className="flex flex-1 items-center justify-center gap-2 rounded-2xl border border-stone-200 bg-white py-3 text-sm font-bold text-stone-700 transition-colors hover:bg-stone-100"
                     >
                         <LogOut className="h-4 w-4" /> Keluar
                     </button>
@@ -131,7 +131,7 @@ export default function IdleLogout({ minutes = 30, warnSeconds = 60 }) {
                         type="button"
                         autoFocus
                         onClick={stay}
-                        className="flex-1 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-blue-600 py-3 text-sm font-black text-white shadow-lg shadow-indigo-500/25 transition-all hover:scale-[1.02]"
+                        className="flex-1 rounded-2xl bg-ink py-3 text-sm font-extrabold text-white  transition-all "
                     >
                         Tetap login
                     </button>

@@ -4,10 +4,10 @@ import { AlertTriangle, CheckCircle2, Info, XCircle } from 'lucide-react';
 const DialogContext = createContext(null);
 
 const TONES = {
-    info: { icon: Info, box: 'bg-sky-100 text-sky-600', btn: 'bg-sky-600 hover:bg-sky-700' },
-    warning: { icon: AlertTriangle, box: 'bg-amber-100 text-amber-600', btn: 'bg-orange-500 hover:bg-orange-600' },
-    danger: { icon: XCircle, box: 'bg-red-100 text-red-600', btn: 'bg-red-600 hover:bg-red-700' },
-    success: { icon: CheckCircle2, box: 'bg-emerald-100 text-emerald-600', btn: 'bg-emerald-600 hover:bg-emerald-700' },
+    info: { icon: Info, box: 'bg-stone-100 text-ink', btn: 'bg-ink text-paper hover:bg-black' },
+    warning: { icon: AlertTriangle, box: 'bg-yolk/25 text-ink', btn: 'bg-yolk text-ink hover:bg-yolk-dark' },
+    danger: { icon: XCircle, box: 'bg-rust/10 text-rust', btn: 'bg-rust text-white hover:bg-red-800' },
+    success: { icon: CheckCircle2, box: 'bg-stone-100 text-ink', btn: 'bg-ink text-paper hover:bg-black' },
 };
 
 export function DialogProvider({ children }) {
@@ -69,15 +69,19 @@ export function DialogProvider({ children }) {
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 print:hidden">
                     {/* Backdrop dengan animasi fade */}
                     <div 
-                        className={`absolute inset-0 bg-black/40 backdrop-blur-[2px] transition-opacity duration-200 ease-out ${
+                        className={`absolute inset-0 bg-ink/60 transition-opacity duration-200 ease-out ${
                             isVisible ? 'opacity-100' : 'opacity-0'
                         }`}
                         onClick={() => close(dlg.kind === 'confirm' ? false : true)}
                     />
 
                     {/* Kotak Dialog dengan animasi scale & fade */}
-                    <div 
-                        className={`relative w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl transition-all duration-200 ease-out ${
+                    <div
+                        role={dlg.kind === 'confirm' ? 'alertdialog' : 'dialog'}
+                        aria-modal="true"
+                        aria-labelledby="dialog-title"
+                        aria-describedby="dialog-message"
+                        className={`relative w-full max-w-sm rounded-2xl bg-white p-6 transition-all duration-200 ease-out ${
                             isVisible ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-2'
                         }`}
                     >
@@ -86,24 +90,27 @@ export function DialogProvider({ children }) {
                                 <tone.icon className="h-5 w-5" />
                             </div>
                             <div className="min-w-0">
-                                <h2 className="font-bold text-slate-900">{dlg.title}</h2>
-                                <p className="mt-1 whitespace-pre-line text-sm text-slate-600">{dlg.message}</p>
+                                <h2 id="dialog-title" className="text-lg font-bold text-ink">{dlg.title}</h2>
+                                <p id="dialog-message" className="mt-1 whitespace-pre-line text-base text-stone-700">{dlg.message}</p>
                             </div>
                         </div>
 
                         <div className="mt-5 flex gap-3">
                             {dlg.kind === 'confirm' && (
                                 <button
+                                    type="button"
+                                    autoFocus={dlg.tone === 'danger'} // tindakan berbahaya: fokus awal di Batal
                                     onClick={() => close(false)}
-                                    className="flex-1 rounded-xl border border-slate-200 py-2.5 font-medium text-slate-600 hover:bg-slate-50 active:scale-[0.98] transition-transform"
+                                    className="min-h-12 flex-1 rounded-xl border-2 border-stone-300 bg-white font-bold text-ink transition-colors hover:border-ink"
                                 >
                                     {dlg.cancelText}
                                 </button>
                             )}
                             <button
-                                autoFocus
+                                type="button"
+                                autoFocus={dlg.tone !== 'danger'}
                                 onClick={() => close(true)}
-                                className={'flex-1 rounded-xl py-2.5 font-semibold text-white active:scale-[0.98] transition-transform ' + tone.btn}
+                                className={'min-h-12 flex-1 rounded-xl font-bold transition-colors active:scale-[0.98] ' + tone.btn}
                             >
                                 {dlg.okText}
                             </button>

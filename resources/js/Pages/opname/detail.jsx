@@ -13,9 +13,9 @@ const rp = (n) =>
     new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
 
 const STATUS = {
-    draft: ['Sedang Dihitung', 'bg-amber-100 text-amber-800 border border-amber-200'],
-    submitted: ['Menunggu Persetujuan Owner', 'bg-sky-100 text-sky-800 border border-sky-200'],
-    approved: ['Disetujui & Selesai', 'bg-emerald-100 text-emerald-800 border border-emerald-200'],
+    draft: ['Sedang Dihitung', 'bg-yolk/25 text-ink border border-yolk/50'],
+    submitted: ['Menunggu Persetujuan Owner', 'bg-stone-100 text-ink border border-stone-300'],
+    approved: ['Disetujui & Selesai', 'bg-stone-100 text-ink border border-stone-300'],
 };
 
 const fmtDate = (d) =>
@@ -26,17 +26,17 @@ const fmtDate = (d) =>
 const hasCount = (r) => r.counted_qty !== null && r.counted_qty !== undefined;
 const money = (r) => Math.round((r.difference ?? 0) * r.price);
 
-function StatCard({ label, value, tone = 'text-slate-800', bg = 'bg-white/90', icon: Icon }) {
+function StatCard({ label, value, tone = 'text-ink', bg = 'bg-white', icon: Icon }) {
     return (
-        <div className={'rounded-3xl border border-slate-100 p-5 shadow-xl shadow-slate-200/50 backdrop-blur-xl flex items-center gap-4 ' + bg}>
+        <div className={'rounded-2xl border border-stone-200 p-5  flex items-center gap-4 ' + bg}>
             {Icon && (
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700 shadow-sm">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-stone-100 text-ink shadow-sm">
                     <Icon className="h-6 w-6" />
                 </div>
             )}
             <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-400">{label}</div>
-                <div className={'mt-1 text-2xl font-black tracking-tight ' + tone}>{value}</div>
+                <div className="text-xs font-bold text-stone-500">{label}</div>
+                <div className={'mt-1 text-2xl font-extrabold tracking-tight ' + tone}>{value}</div>
             </div>
         </div>
     );
@@ -116,7 +116,7 @@ export default function OpnameDetail({ opname, rows, uncounted, decimalUnits = [
                 el?.select();
             }, 60);
         } else if (shown.length === 0) {
-            setScanMsg({ ok: false, text: `⚠️ Kode "${search.trim()}" tidak ditemukan dalam cakupan opname ini.` });
+            setScanMsg({ ok: false, text: `Kode "${search.trim()}" tidak ditemukan dalam cakupan opname ini.` });
             setSearch('');
         }
 
@@ -164,34 +164,34 @@ export default function OpnameDetail({ opname, rows, uncounted, decimalUnits = [
         if (ok) router.delete(`/opname/${opname.id}`);
     }
 
-    const [statusLabel, statusStyle] = STATUS[opname.status] ?? [opname.status, 'bg-slate-100 text-slate-600 border border-slate-200'];
+    const [statusLabel, statusStyle] = STATUS[opname.status] ?? [opname.status, 'bg-stone-100 text-stone-600 border border-stone-200'];
     const chip = (active) =>
-        'rounded-2xl px-5 py-2.5 text-xs font-black transition-all ' +
-        (active ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/25 scale-105' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200');
+        'rounded-2xl px-5 py-2.5 text-xs font-extrabold transition-all ' +
+        (active ? 'bg-ink text-white  scale-105' : 'bg-white text-stone-600 hover:bg-stone-50 border border-stone-200');
 
     return (
         <div className="mx-auto max-w-7xl space-y-6 p-4 md:p-8">
             <Head title={`Opname ${opname.code}`} />
 
             {/* Banner Full Color Supreme */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-blue-600 p-6 text-white shadow-xl shadow-indigo-500/25 md:p-8">
+            <div className="relative overflow-hidden rounded-2xl bg-ink p-6 text-white  md:p-8">
                 <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 opacity-15 pointer-events-none">
                     <ClipboardCheck className="h-64 w-64 animate-pulse" strokeWidth={1} />
                 </div>
                 <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                     <div>
-                        <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold backdrop-blur-md border border-white/20 text-indigo-100">
-                            <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+                        <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold border border-white/20 text-paper">
+                            <Sparkles className="h-3.5 w-3.5 text-yolk" />
                             <span>Audit & Opname Gudang</span>
                         </div>
-                        <h1 className="mt-2 text-2xl font-black tracking-tight md:text-3xl flex flex-wrap items-center gap-3">
+                        <h1 className="mt-2 text-2xl font-extrabold tracking-tight md:text-3xl flex flex-wrap items-center gap-3">
                             <span className="font-mono">{opname.code}</span>
-                            <span className={'rounded-full px-4 py-1 text-xs font-black ' + statusStyle}>{statusLabel}</span>
+                            <span className={'rounded-full px-4 py-1 text-xs font-extrabold ' + statusStyle}>{statusLabel}</span>
                         </h1>
-                        <p className="mt-1 text-xs md:text-sm text-indigo-100/90 font-medium">
+                        <p className="mt-1 text-xs md:text-sm text-paper font-medium">
                             Cakupan: {opname.sku_prefix ? `SKU ${opname.sku_prefix}*` : 'Semua produk'} · Dibuat oleh <b className="text-white">{opname.creator ?? '-'}</b> pada {fmtDate(opname.created_at)}
                         </p>
-                        {opname.note && <p className="mt-1 text-xs text-indigo-200 font-medium">Catatan: {opname.note}</p>}
+                        {opname.note && <p className="mt-1 text-xs text-paper font-medium">Catatan: {opname.note}</p>}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 print:hidden">
@@ -200,7 +200,7 @@ export default function OpnameDetail({ opname, rows, uncounted, decimalUnits = [
                                 <button
                                     type="button"
                                     onClick={remove}
-                                    className="inline-flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-black text-rose-700 shadow-sm hover:bg-rose-100 transition-colors"
+                                    className="inline-flex items-center gap-2 rounded-2xl border border-rust/40 bg-rust/10 px-4 py-3 text-xs font-extrabold text-rust shadow-sm hover:bg-rust/10 transition-colors"
                                 >
                                     Hapus Opname
                                 </button>
@@ -208,7 +208,7 @@ export default function OpnameDetail({ opname, rows, uncounted, decimalUnits = [
                                     type="button"
                                     onClick={sendToOwner}
                                     disabled={counted.length === 0}
-                                    className="inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-6 py-3 text-xs font-black text-slate-900 shadow-lg shadow-amber-400/30 transition-all hover:scale-105 hover:bg-amber-300 disabled:opacity-50"
+                                    className="inline-flex items-center gap-2 rounded-2xl bg-yolk px-6 py-3 text-xs font-extrabold text-ink  transition-all hover:bg-yolk disabled:opacity-50"
                                 >
                                     <Send className="h-4 w-4" /> Kirim ke Owner
                                 </button>
@@ -219,14 +219,14 @@ export default function OpnameDetail({ opname, rows, uncounted, decimalUnits = [
                                 <button
                                     type="button"
                                     onClick={() => setReturning(true)}
-                                    className="inline-flex items-center gap-2 rounded-2xl bg-white/15 px-5 py-3 text-xs font-black text-white backdrop-blur-md border border-white/20 shadow-sm transition-all hover:bg-white/25"
+                                    className="inline-flex items-center gap-2 rounded-2xl bg-white/15 px-5 py-3 text-xs font-extrabold text-white border border-white/20 shadow-sm transition-all hover:bg-white/25"
                                 >
-                                    <Undo2 className="h-4 w-4 text-amber-300" /> Kembalikan ke Admin
+                                    <Undo2 className="h-4 w-4 text-yolk" /> Kembalikan ke Admin
                                 </button>
                                 <button
                                     type="button"
                                     onClick={approve}
-                                    className="inline-flex items-center gap-2 rounded-2xl bg-emerald-400 px-6 py-3 text-xs font-black text-slate-900 shadow-lg shadow-emerald-400/30 transition-all hover:scale-105 hover:bg-emerald-300"
+                                    className="inline-flex items-center gap-2 rounded-2xl bg-stone-300 px-6 py-3 text-xs font-extrabold text-ink  transition-all hover:bg-stone-300"
                                 >
                                     <CheckCircle2 className="h-4 w-4" /> Setujui Opname
                                 </button>
@@ -237,15 +237,15 @@ export default function OpnameDetail({ opname, rows, uncounted, decimalUnits = [
                                 <button
                                     type="button"
                                     onClick={() => window.print()}
-                                    className="inline-flex items-center gap-2 rounded-2xl bg-white/15 px-5 py-3 text-xs font-black text-white backdrop-blur-md border border-white/20 shadow-sm transition-all hover:bg-white/25"
+                                    className="inline-flex items-center gap-2 rounded-2xl bg-white/15 px-5 py-3 text-xs font-extrabold text-white border border-white/20 shadow-sm transition-all hover:bg-white/25"
                                 >
-                                    <Printer className="h-4 w-4 text-amber-300" /> Cetak
+                                    <Printer className="h-4 w-4 text-yolk" /> Cetak
                                 </button>
                                 <a
                                     href={`/opname/${opname.id}/export`}
-                                    className="inline-flex items-center gap-2 rounded-2xl bg-white/15 px-5 py-3 text-xs font-black text-white backdrop-blur-md border border-white/20 shadow-sm transition-all hover:bg-white/25"
+                                    className="inline-flex items-center gap-2 rounded-2xl bg-white/15 px-5 py-3 text-xs font-extrabold text-white border border-white/20 shadow-sm transition-all hover:bg-white/25"
                                 >
-                                    <Download className="h-4 w-4 text-amber-300" /> CSV
+                                    <Download className="h-4 w-4 text-yolk" /> CSV
                                 </a>
                             </>
                         )}
@@ -255,28 +255,28 @@ export default function OpnameDetail({ opname, rows, uncounted, decimalUnits = [
 
             {/* Pesan Error / Status */}
             {errorText && (
-                <div className="flex items-center gap-3 rounded-3xl bg-rose-50 border border-rose-200 p-4 text-sm font-bold text-rose-800 shadow-sm">
-                    <AlertTriangle className="h-5 w-5 shrink-0 text-rose-600" />
+                <div className="flex items-center gap-3 rounded-2xl bg-rust/10 border border-rust/40 p-4 text-sm font-bold text-rust shadow-sm">
+                    <AlertTriangle className="h-5 w-5 shrink-0 text-rust" />
                     <span>{errorText}</span>
                 </div>
             )}
             {draft && opname.review_note && (
-                <div className="flex items-center gap-3 rounded-3xl bg-amber-50 border border-amber-200 p-4 text-sm font-bold text-amber-800 shadow-sm">
-                    <Undo2 className="h-5 w-5 shrink-0 text-amber-600" />
+                <div className="flex items-center gap-3 rounded-2xl bg-yolk/25 border border-yolk/50 p-4 text-sm font-bold text-ink shadow-sm">
+                    <Undo2 className="h-5 w-5 shrink-0 text-ink" />
                     <span>Catatan pengembalian dari owner: {opname.review_note}</span>
                 </div>
             )}
             {opname.status === 'submitted' && !isOwner && (
-                <div className="flex items-center gap-3 rounded-3xl bg-sky-50 border border-sky-200 p-4 text-sm font-bold text-sky-800 shadow-sm">
-                    <ShieldCheck className="h-5 w-5 shrink-0 text-sky-600" />
+                <div className="flex items-center gap-3 rounded-2xl bg-stone-100 border border-stone-300 p-4 text-sm font-bold text-ink shadow-sm">
+                    <ShieldCheck className="h-5 w-5 shrink-0 text-ink" />
                     <span>Hasil hitungan opname sudah dikirim dan sedang menunggu verifikasi serta persetujuan owner.</span>
                 </div>
             )}
             {opname.status === 'approved' && (
-                <div className="flex items-start gap-3 rounded-3xl bg-emerald-50 border border-emerald-200 p-4 text-sm font-bold text-emerald-800 shadow-sm">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                <div className="flex items-start gap-3 rounded-2xl bg-stone-100 border border-stone-300 p-4 text-sm font-bold text-ink shadow-sm">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-ink" />
                     <span className="leading-relaxed">
-                        Disetujui oleh <b className="text-slate-900">{opname.approver ?? '-'}</b> pada {fmtDate(opname.approved_at)}.
+                        Disetujui oleh <b className="text-ink">{opname.approver ?? '-'}</b> pada {fmtDate(opname.approved_at)}.
                         {opname.review_note ? ` Catatan: ${opname.review_note}.` : ''} Seluruh selisih stok telah dicatat ke Buku Stok.
                     </span>
                 </div>
@@ -285,28 +285,28 @@ export default function OpnameDetail({ opname, rows, uncounted, decimalUnits = [
             {/* Ringkasan 4 Kartu */}
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
                 <StatCard label="Produk Dihitung" value={`${counted.length} dari ${rows.length}`} icon={Calculator} />
-                <StatCard label="Selisih Kurang" value={rp(minus)} tone={minus < 0 ? 'text-rose-600' : 'text-slate-800'} icon={AlertTriangle} />
-                <StatCard label="Selisih Lebih" value={`+${rp(plus)}`} tone={plus > 0 ? 'text-emerald-600' : 'text-slate-800'} icon={CheckCircle2} />
+                <StatCard label="Selisih Kurang" value={rp(minus)} tone={minus < 0 ? 'text-rust' : 'text-ink'} icon={AlertTriangle} />
+                <StatCard label="Selisih Lebih" value={`+${rp(plus)}`} tone={plus > 0 ? 'text-ink' : 'text-ink'} icon={CheckCircle2} />
                 <StatCard
                     label="Selisih Bersih"
                     value={`${plus + minus > 0 ? '+' : ''}${rp(plus + minus)}`}
-                    tone={plus + minus < 0 ? 'text-rose-600' : plus + minus > 0 ? 'text-emerald-600' : 'text-slate-800'}
+                    tone={plus + minus < 0 ? 'text-rust' : plus + minus > 0 ? 'text-ink' : 'text-ink'}
                     icon={Sparkles}
                 />
             </div>
 
             {!draft && uncounted > 0 && (
-                <p className="text-xs font-bold text-slate-400 px-2">ℹ️ {uncounted} produk dalam cakupan tidak dihitung, sehingga stok sistem tidak mengalami perubahan.</p>
+                <p className="text-xs font-bold text-stone-500 px-2">ℹ️ {uncounted} produk dalam cakupan tidak dihitung, sehingga stok sistem tidak mengalami perubahan.</p>
             )}
 
             {/* Tabel Hitung Opname */}
-            <div className="rounded-3xl border border-slate-100 bg-white/90 p-6 md:p-8 shadow-xl shadow-slate-200/50 backdrop-blur-xl space-y-6">
+            <div className="rounded-2xl border border-stone-200 bg-white p-6 md:p-8  space-y-6">
                 {draft && (
                     <div className="space-y-4 print:hidden">
                         <div className="relative">
-                            <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+                            <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-500" />
                             <input
-                                className="w-full rounded-2xl border border-slate-200 bg-white py-3.5 pl-12 pr-4 text-sm font-bold text-slate-800 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 placeholder:text-slate-400 placeholder:font-normal"
+                                className="w-full rounded-2xl border border-stone-200 bg-white py-3.5 pl-12 pr-4 text-sm font-bold text-ink shadow-sm outline-none transition focus:border-ink focus:ring-4 focus:ring-yolk/40 placeholder:text-stone-500 placeholder:font-normal"
                                 placeholder="Scan barcode / ketik SKU lalu Enter, atau cari nama produk..."
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
@@ -319,7 +319,7 @@ export default function OpnameDetail({ opname, rows, uncounted, decimalUnits = [
                             <div
                                 className={
                                     'rounded-2xl px-4 py-3 text-sm font-bold shadow-sm ' +
-                                    (scanMsg.ok ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200')
+                                    (scanMsg.ok ? 'bg-stone-100 text-ink border border-stone-300' : 'bg-rust/10 text-rust border border-rust/40')
                                 }
                             >
                                 {scanMsg.text}
@@ -340,16 +340,16 @@ export default function OpnameDetail({ opname, rows, uncounted, decimalUnits = [
                 )}
 
                 {shown.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center py-16 text-center text-slate-400">
-                        <Calculator className="mx-auto h-12 w-12 text-slate-300 mb-3" />
-                        <span className="font-bold text-slate-700 text-base">Tidak ada produk yang cocok dengan filter</span>
-                        <p className="text-xs text-slate-400 mt-1">Coba ubah kata kunci pencarian atau reset filter.</p>
+                    <div className="flex flex-col items-center justify-center py-16 text-center text-stone-500">
+                        <Calculator className="mx-auto h-12 w-12 text-stone-400 mb-3" />
+                        <span className="font-bold text-stone-700 text-base">Tidak ada produk yang cocok dengan filter</span>
+                        <p className="text-xs text-stone-500 mt-1">Coba ubah kata kunci pencarian atau reset filter.</p>
                     </div>
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="w-full min-w-[750px] text-left">
                             <thead>
-                                <tr className="border-b border-slate-100 text-xs font-bold uppercase tracking-wider text-slate-400">
+                                <tr className="border-b border-stone-200 text-xs font-bold text-stone-500">
                                     <th className="pb-3 px-3">Produk & SKU</th>
                                     <th className="pb-3 px-3 text-right">Stok Sistem</th>
                                     <th className="pb-3 px-3 text-right">Hasil Hitung Fisik</th>
@@ -357,18 +357,18 @@ export default function OpnameDetail({ opname, rows, uncounted, decimalUnits = [
                                     <th className="pb-3 px-3 text-right">Estimasi Nilai Selisih</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100 text-sm">
+                            <tbody className="divide-y divide-stone-200 text-sm">
                                 {shown.map((r) => {
                                     const done = hasCount(r);
                                     const diff = r.difference ?? 0;
                                     return (
-                                        <tr key={r.product_id} className="transition-colors hover:bg-indigo-50/50 group">
+                                        <tr key={r.product_id} className="transition-colors hover:bg-stone-100 group">
                                             <td className="py-4 px-3">
-                                                <div className="font-extrabold text-slate-800">{r.name}</div>
-                                                <div className="font-mono text-xs font-semibold text-indigo-600">{r.sku}</div>
+                                                <div className="font-extrabold text-ink">{r.name}</div>
+                                                <div className="font-mono text-xs font-semibold text-ink">{r.sku}</div>
                                             </td>
-                                            <td className="py-4 px-3 text-right font-extrabold text-slate-700">
-                                                {num(r.system_qty)} <span className="text-xs font-bold text-slate-400 uppercase">{r.unit}</span>
+                                            <td className="py-4 px-3 text-right font-extrabold text-stone-700">
+                                                {num(r.system_qty)} <span className="text-xs font-bold text-stone-500 ">{r.unit}</span>
                                             </td>
                                             <td className="py-4 px-3 text-right">
                                                 {canCount ? (
@@ -382,38 +382,38 @@ export default function OpnameDetail({ opname, rows, uncounted, decimalUnits = [
                                                             defaultValue={done ? r.counted_qty : ''}
                                                             onBlur={(e) => save(r, e.target.value)}
                                                             onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-                                                            className="w-32 rounded-2xl border border-slate-200 bg-white px-3 py-2 text-right text-sm font-extrabold text-slate-800 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 shadow-sm"
+                                                            className="w-32 rounded-2xl border border-stone-200 bg-white px-3 py-2 text-right text-sm font-extrabold text-ink outline-none transition focus:border-ink focus:ring-4 focus:ring-yolk/40 shadow-sm"
                                                         />
-                                                        <span className="w-12 text-left text-xs font-bold text-slate-400 uppercase">{r.unit}</span>
+                                                        <span className="w-12 text-left text-xs font-bold text-stone-500 ">{r.unit}</span>
                                                     </div>
                                                 ) : (
-                                                    <span className="font-black text-slate-800">
-                                                        {num(r.counted_qty)} <span className="text-xs font-bold text-slate-400 uppercase">{r.unit}</span>
+                                                    <span className="font-extrabold text-ink">
+                                                        {num(r.counted_qty)} <span className="text-xs font-bold text-stone-500 ">{r.unit}</span>
                                                     </span>
                                                 )}
                                             </td>
                                             <td
                                                 className={
-                                                    'py-4 px-3 text-right font-black ' +
+                                                    'py-4 px-3 text-right font-extrabold ' +
                                                     (!done
-                                                        ? 'text-slate-300'
+                                                        ? 'text-stone-400'
                                                         : diff < 0
-                                                        ? 'text-rose-600'
+                                                        ? 'text-rust'
                                                         : diff > 0
-                                                        ? 'text-emerald-600'
-                                                        : 'text-emerald-600')
+                                                        ? 'text-ink'
+                                                        : 'text-ink')
                                                 }
                                             >
                                                 {!done ? '—' : diff === 0 ? (
-                                                    <span className="inline-flex items-center justify-end gap-1 font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full text-xs">
+                                                    <span className="inline-flex items-center justify-end gap-1 font-bold text-ink bg-stone-100 px-2.5 py-1 rounded-full text-xs">
                                                         <Check className="h-3.5 w-3.5" /> Cocok
                                                     </span>
                                                 ) : `${diff > 0 ? '+' : ''}${num(diff)} ${r.unit}`}
                                             </td>
                                             <td
                                                 className={
-                                                    'py-4 px-3 text-right font-black ' +
-                                                    (!done || diff === 0 ? 'text-slate-300' : diff < 0 ? 'text-rose-600' : 'text-emerald-600')
+                                                    'py-4 px-3 text-right font-extrabold ' +
+                                                    (!done || diff === 0 ? 'text-stone-400' : diff < 0 ? 'text-rust' : 'text-ink')
                                                 }
                                             >
                                                 {!done || diff === 0 ? '—' : `${diff > 0 ? '+' : ''}${rp(money(r))}`}
@@ -426,47 +426,47 @@ export default function OpnameDetail({ opname, rows, uncounted, decimalUnits = [
                     </div>
                 )}
 
-                <p className="text-xs font-medium text-slate-400 pt-2 border-t border-slate-100">
+                <p className="text-xs font-medium text-stone-500 pt-2 border-t border-stone-200">
                     💡 Nilai selisih dihitung berdasarkan harga jual produk saat penghitungan fisik dilakukan, sebagai estimasi awal.
                 </p>
             </div>
 
             {/* Modal Kembalikan ke Admin */}
             {returning && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-md p-4 print:hidden animate-in fade-in duration-200">
-                    <form onSubmit={giveBack} className="w-full max-w-md space-y-5 rounded-3xl border border-white/80 bg-white p-6 md:p-8 shadow-2xl backdrop-blur-2xl animate-in zoom-in-95 duration-300">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4 print:hidden animate-in fade-in duration-200">
+                    <form onSubmit={giveBack} className="w-full max-w-md space-y-5 rounded-2xl border border-white/80 bg-white p-6 md:p-8 animate-in zoom-in-95 duration-300">
                         <div>
-                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 shadow-sm mb-3">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-yolk/25 text-ink shadow-sm mb-3">
                                 <Undo2 className="h-6 w-6" />
                             </div>
-                            <h2 className="text-lg font-black text-slate-900">Kembalikan Opname ke Admin</h2>
-                            <p className="mt-1 text-xs md:text-sm text-slate-500 leading-relaxed">
+                            <h2 className="text-lg font-extrabold text-ink">Kembalikan Opname ke Admin</h2>
+                            <p className="mt-1 text-xs md:text-sm text-stone-500 leading-relaxed">
                                 Dokumen opname akan dikembalikan ke status draft supaya admin dapat memeriksa dan menghitung ulang fisik barang. Stok sistem belum berubah.
                             </p>
                         </div>
                         <label className="block">
-                            <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">Catatan Revisi untuk Admin *</span>
+                            <span className="mb-1.5 block text-xs font-bold text-stone-600">Catatan Revisi untuk Admin *</span>
                             <textarea
                                 rows={3}
                                 autoFocus
                                 value={returnNote}
                                 onChange={(e) => setReturnNote(e.target.value)}
                                 placeholder="mis. Hitung ulang kategori telur ayam, selisih kurang terlalu besar..."
-                                className="w-full rounded-2xl border border-slate-200 bg-white p-3.5 text-sm font-bold text-slate-800 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 placeholder:text-slate-400 placeholder:font-normal"
+                                className="w-full rounded-2xl border border-stone-200 bg-white p-3.5 text-sm font-bold text-ink outline-none transition focus:border-ink focus:ring-4 focus:ring-yolk/40 placeholder:text-stone-500 placeholder:font-normal"
                             />
-                            {errors?.review_note && <span className="mt-1 block text-xs font-extrabold text-rose-600">⚠️ {errors.review_note}</span>}
+                            {errors?.review_note && <span className="mt-1 block text-xs font-extrabold text-rust">{errors.review_note}</span>}
                         </label>
                         <div className="flex gap-3 pt-2">
                             <button
                                 type="button"
                                 onClick={() => setReturning(false)}
-                                className="flex-1 rounded-2xl border border-slate-200 bg-white py-3.5 text-sm font-bold text-slate-700 hover:bg-slate-100 transition-colors"
+                                className="flex-1 rounded-2xl border border-stone-200 bg-white py-3.5 text-sm font-bold text-stone-700 hover:bg-stone-100 transition-colors"
                             >
                                 Batal
                             </button>
                             <button
                                 type="submit"
-                                className="flex-1 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 py-3.5 text-sm font-black text-white shadow-lg shadow-orange-500/30 transition-all hover:scale-[1.02]"
+                                className="flex-1 rounded-2xl bg-yolk py-3.5 text-sm font-extrabold text-ink  transition-all "
                             >
                                 Kembalikan
                             </button>

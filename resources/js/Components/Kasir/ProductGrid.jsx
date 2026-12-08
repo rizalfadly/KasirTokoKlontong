@@ -1,52 +1,55 @@
-import { Search, Egg, PackageX, CheckCircle, Sparkles } from 'lucide-react';
+import { Search, PackageX, CheckCircle2, TriangleAlert } from 'lucide-react';
 import { num, rp } from '../../lib/format';
 import ProductThumb from '../ProductThumb';
 
 export default function ProductGrid({ products, cart, search, onSearch, onScan, scanMsg, onAdd }) {
     return (
-        <section className="space-y-4 lg:col-span-2">
-            {/* Kolom Pencarian & Barcode Scanner */}
+        <section className="space-y-4">
+            {/* Pencarian & scanner barcode (scanner mengetik kode lalu menekan Enter) */}
             <div>
+                <label htmlFor="kasir-search" className="sr-only">Cari produk atau scan barcode</label>
                 <div className="relative">
-                    <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+                    <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-500" />
                     <input
-                        className="w-full rounded-2xl border border-slate-200 bg-white py-3.5 pl-12 pr-4 text-sm font-bold text-slate-800 shadow-sm outline-none transition-all focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 placeholder:text-slate-400 placeholder:font-normal"
-                        placeholder="Scan barcode produk atau ketik nama barang..."
-                        onKeyDown={onScan}
+                        id="kasir-search"
+                        type="search"
+                        autoComplete="off"
                         autoFocus
+                        className="h-14 w-full rounded-xl border-2 border-stone-300 bg-white pl-12 pr-4 text-base outline-none lg:h-12 lg:text-sm transition placeholder:text-stone-500 focus:border-ink focus:ring-4 focus:ring-yolk/40"
+                        placeholder="Scan barcode atau ketik nama barang"
+                        onKeyDown={onScan}
                         value={search}
                         onChange={(e) => onSearch(e.target.value)}
                     />
                 </div>
-                {scanMsg && (
-                    <div
-                        className={
-                            'mt-2.5 flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold shadow-sm ' +
-                            (scanMsg.ok ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-rose-100 text-rose-800 border border-rose-200')
-                        }
-                    >
-                        <span>{scanMsg.ok ? '✅' : '⚠️'}</span>
-                        <span>{scanMsg.text}</span>
-                    </div>
-                )}
+                <div aria-live="polite">
+                    {scanMsg && (
+                        <div
+                            className={
+                                'mt-2.5 flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-bold ' +
+                                (scanMsg.ok ? 'bg-yolk/25 text-ink' : 'bg-rust/10 text-rust')
+                            }
+                        >
+                            {scanMsg.ok ? <CheckCircle2 className="h-5 w-5 shrink-0" /> : <TriangleAlert className="h-5 w-5 shrink-0" />}
+                            <span>{scanMsg.text}</span>
+                        </div>
+                    )}
+                </div>
             </div>
 
-            {/* Empty State Jika Produk Kosong */}
             {products.length === 0 && (
-                <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-200 bg-white/80 py-16 text-center text-slate-400 backdrop-blur-xl">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-slate-100 mb-3 text-slate-300 shadow-inner">
-                        <PackageX className="h-8 w-8" />
-                    </div>
-                    <span className="font-bold text-slate-700 text-base">Produk tidak ditemukan</span>
-                    <p className="text-xs text-slate-400 mt-1">Coba kata kunci lain atau periksa kembali kode barcode.</p>
+                <div className="flex flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-stone-300 py-14 text-center">
+                    <PackageX className="mb-1 h-9 w-9 text-stone-400" />
+                    <span className="text-lg font-bold">Produk tidak ditemukan</span>
+                    <p className="text-sm text-stone-600">Coba kata kunci lain atau periksa kode barcode.</p>
                 </div>
             )}
 
-            {/* Grid Kartu Produk */}
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
                 {products.map((p) => {
                     const inCart = cart.find((i) => i.id === p.id)?.qty ?? 0;
                     const full = inCart >= p.stock;
+                    const low = p.stock <= 10;
                     return (
                         <button
                             key={p.id}
@@ -54,40 +57,35 @@ export default function ProductGrid({ products, cart, search, onSearch, onScan, 
                             onClick={() => onAdd(p)}
                             disabled={full}
                             className={
-                                'group relative flex flex-col justify-between rounded-3xl border bg-white p-4 text-left shadow-sm transition-all duration-300 ' +
+                                'relative flex flex-col justify-between rounded-2xl border-2 bg-white p-3 text-left transition-colors ' +
                                 (full
-                                    ? 'cursor-not-allowed border-slate-100 opacity-50 bg-slate-50'
-                                    : 'border-slate-100/80 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-500/10 active:scale-95')
+                                    ? 'cursor-not-allowed border-stone-200 opacity-50'
+                                    : 'border-stone-200 hover:border-ink active:scale-[0.98]')
                             }
                         >
-                            {/* Badge Qty di Keranjang */}
                             {inCart > 0 && (
-                                <span className="absolute right-3 top-3 z-10 flex h-7 min-w-7 items-center justify-center rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-2 text-xs font-black text-white shadow-lg shadow-indigo-500/30 animate-in zoom-in-95">
+                                <span className="absolute right-2 top-2 z-10 flex h-7 min-w-7 items-center justify-center rounded-full bg-ink px-2 text-sm font-extrabold text-yolk lg:h-6 lg:min-w-6 lg:text-xs">
                                     {num(inCart)}
                                 </span>
                             )}
 
                             <div>
-                                <div className="overflow-hidden rounded-2xl bg-slate-50 mb-3 p-2">
-                                    <ProductThumb product={p} />
-                                </div>
-                                <div className="line-clamp-2 text-sm font-extrabold text-slate-800 group-hover:text-indigo-600 transition-colors">
-                                    {p.name}
-                                </div>
+                                <div className="mb-2"><ProductThumb product={p} /></div>
+                                <div className="line-clamp-2 text-base font-bold leading-snug lg:text-sm">{p.name}</div>
                             </div>
 
-                            <div className="mt-3 pt-2 border-t border-slate-50">
-                                <div className="font-black text-emerald-600 text-base">
+                            <div className="mt-3 border-t border-stone-200 pt-2.5">
+                                <div className="text-lg font-extrabold tabular-nums lg:text-base">
                                     {rp(p.price)}
-                                    <span className="text-[11px] font-bold text-slate-400"> / {p.unit}</span>
+                                    <span className="text-sm font-medium text-stone-600 lg:text-xs"> / {p.unit}</span>
                                 </div>
                                 <div
                                     className={
-                                        'mt-2 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ' +
-                                        (p.stock <= 10 ? 'bg-amber-100 text-amber-700' : 'bg-emerald-50 text-emerald-700')
+                                        'mt-1.5 inline-block rounded-full px-2.5 py-0.5 text-sm font-medium lg:text-xs ' +
+                                        (low ? 'bg-yolk/30 text-ink' : 'bg-stone-100 text-stone-700')
                                     }
                                 >
-                                    <span>Stok: {num(p.stock)} {p.unit}</span>
+                                    {full ? 'Semua sudah di keranjang' : `Stok ${num(p.stock)} ${p.unit}`}
                                 </div>
                             </div>
                         </button>

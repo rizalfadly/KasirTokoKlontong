@@ -28,7 +28,7 @@ export const guessIcon = (name = '') => {
 export default function ProductThumb({ product, size = 'h-12 w-12', text = 'text-2xl' }) {
     return (
         <div
-            className={`flex ${size} shrink-0 items-center justify-center overflow-hidden rounded-xl bg-amber-100 ${text}`}
+            className={`flex ${size} shrink-0 items-center justify-center overflow-hidden rounded-xl bg-yolk/25 ${text}`}
         >
             {product.image_url ? (
                 <img src={product.image_url} alt={product.name} loading="lazy" className="h-full w-full object-cover" />

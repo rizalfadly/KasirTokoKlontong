@@ -4,15 +4,15 @@ import { TERM_LABEL, TYPE_LABEL } from './constants';
 import { Building2, X, Upload, Save } from 'lucide-react';
 
 const inputClass =
-    'w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-xs font-bold text-slate-800 outline-none transition-all duration-300 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 shadow-sm placeholder:font-normal placeholder:text-slate-400';
+    'w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-xs font-bold text-ink outline-none transition-all duration-300 focus:border-ink focus:bg-white focus:ring-4 focus:ring-yolk/40 shadow-sm placeholder:font-normal placeholder:text-stone-500';
 
 function Field({ label, error, hint, className = '', children }) {
     return (
         <label className={'block space-y-1.5 ' + className}>
-            <span className="block text-xs font-black uppercase tracking-wider text-slate-600">{label}</span>
+            <span className="block text-xs font-extrabold text-stone-600">{label}</span>
             {children}
-            {hint && !error && <span className="block text-xs font-medium text-slate-400">{hint}</span>}
-            {error && <span className="block text-xs font-extrabold text-rose-600">⚠️ {error}</span>}
+            {hint && !error && <span className="block text-xs font-medium text-stone-500">{hint}</span>}
+            {error && <span className="block text-xs font-extrabold text-rust">{error}</span>}
         </label>
     );
 }
@@ -101,17 +101,17 @@ export default function SupplierForm({ supplier, types, terms, onClose }) {
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-in fade-in duration-300">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 animate-in fade-in duration-300">
             {/* Wrapper utama dibatasi tinggi maksimumnya dan difungsikan flex agar bagian isinya bisa di-scroll */}
-            <div className="flex flex-col max-h-[90vh] w-full max-w-2xl rounded-3xl bg-white shadow-2xl overflow-hidden">
+            <div className="flex flex-col max-h-[90vh] w-full max-w-2xl rounded-2xl bg-white overflow-hidden">
                 
                 {/* Header Modal (Sticky di atas) */}
-                <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 md:px-8 bg-white z-10">
+                <div className="flex items-center justify-between border-b border-stone-200 px-6 py-4 md:px-8 bg-white z-10">
                     <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700 shadow-sm">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-stone-100 text-ink shadow-sm">
                             <Building2 className="h-5 w-5" />
                         </div>
-                        <h2 className="text-base font-black text-slate-800">
+                        <h2 className="text-base font-extrabold text-ink">
                             {editing ? 'Edit Data Supplier' : 'Tambah Supplier Baru'}
                         </h2>
                     </div>
@@ -119,7 +119,7 @@ export default function SupplierForm({ supplier, types, terms, onClose }) {
                         type="button"
                         onClick={onClose}
                         aria-label="Tutup"
-                        className="rounded-2xl p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
+                        className="rounded-2xl p-2 text-stone-500 hover:bg-stone-100 hover:text-stone-600 transition-colors"
                     >
                         <X className="h-5 w-5" />
                     </button>
@@ -187,10 +187,10 @@ export default function SupplierForm({ supplier, types, terms, onClose }) {
                     </div>
 
                     {/* Bagian Unggah Kartu Nama */}
-                    <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 shadow-inner">
-                        <span className="mb-2 block text-xs font-black uppercase tracking-wider text-slate-600">Dokumen Kartu Nama</span>
+                    <div className="rounded-2xl border border-stone-200 bg-stone-50/80 p-4 ">
+                        <span className="mb-2 block text-xs font-extrabold text-stone-600">Dokumen Kartu Nama</span>
                         <div className="flex items-center gap-4">
-                            <div className="flex h-20 w-32 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-dashed border-slate-300 bg-white text-xs font-bold text-slate-400 shadow-sm">
+                            <div className="flex h-20 w-32 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-dashed border-stone-300 bg-white text-xs font-bold text-stone-500 shadow-sm">
                                 {cardPreview ? (
                                     <img src={cardPreview} alt="Kartu nama" className="h-full w-full object-cover" />
                                 ) : (
@@ -203,46 +203,46 @@ export default function SupplierForm({ supplier, types, terms, onClose }) {
                                     <button
                                         type="button"
                                         onClick={() => fileRef.current?.click()}
-                                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-black text-slate-700 shadow-sm hover:bg-slate-50 transition-colors"
+                                        className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-4 py-2 text-xs font-extrabold text-stone-700 shadow-sm hover:bg-stone-50 transition-colors"
                                     >
-                                        <Upload className="h-3.5 w-3.5 text-indigo-600" />
+                                        <Upload className="h-3.5 w-3.5 text-ink" />
                                         {cardPreview ? 'Ganti Gambar' : 'Unggah Kartu Nama'}
                                     </button>
                                     {cardPreview && (
-                                        <button type="button" onClick={removeCard} className="text-xs font-bold text-rose-500 hover:underline">
+                                        <button type="button" onClick={removeCard} className="text-xs font-bold text-rust hover:underline">
                                             Hapus
                                         </button>
                                     )}
                                 </div>
-                                <p className="text-[11px] font-bold text-slate-400">Foto atau hasil scan. Otomatis dikompres agar ringan.</p>
+                                <p className="text-xs font-bold text-stone-500">Foto atau hasil scan. Otomatis dikompres agar ringan.</p>
                             </div>
                         </div>
-                        {(cardError || errors.card) && <p className="mt-2 text-xs font-extrabold text-rose-600">⚠️ {cardError || errors.card}</p>}
+                        {(cardError || errors.card) && <p className="mt-2 text-xs font-extrabold text-rust">{cardError || errors.card}</p>}
                     </div>
 
-                    <label className="flex items-center gap-2.5 text-xs font-bold text-slate-700 cursor-pointer pt-2">
+                    <label className="flex items-center gap-2.5 text-xs font-bold text-stone-700 cursor-pointer pt-2">
                         <input
                             type="checkbox"
                             checked={data.is_active}
                             onChange={(e) => setData('is_active', e.target.checked)}
-                            className="h-4 w-4 rounded border-slate-300 accent-indigo-600"
+                            className="h-4 w-4 rounded border-stone-300 accent-ink"
                         />
                         <span>Supplier aktif (muncul di pilihan kulakan dan perbandingan harga)</span>
                     </label>
 
                     {/* Footer Tombol Aksi di dalam Form agar ikut submit */}
-                    <div className="flex gap-3 pt-4 border-t border-slate-100">
+                    <div className="flex gap-3 pt-4 border-t border-stone-200">
                         <button
                             type="button"
                             onClick={onClose}
-                            className="flex-1 rounded-2xl border border-slate-200 py-3 text-xs font-black text-slate-600 hover:bg-slate-50 transition-colors"
+                            className="flex-1 rounded-2xl border border-stone-200 py-3 text-xs font-extrabold text-stone-600 hover:bg-stone-50 transition-colors"
                         >
                             Batal
                         </button>
                         <button
                             type="submit"
                             disabled={form.processing}
-                            className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 py-3 text-xs font-black text-white shadow-lg shadow-indigo-500/25 transition-all hover:scale-[1.01] disabled:opacity-50"
+                            className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-ink py-3 text-xs font-extrabold text-white  transition-all disabled:opacity-50"
                         >
                             <Save className="h-4 w-4" />
                             <span>{form.processing ? 'Menyimpan...' : 'Simpan Supplier'}</span>
