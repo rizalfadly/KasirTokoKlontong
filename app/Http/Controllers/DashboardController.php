@@ -51,11 +51,11 @@ class DashboardController extends Controller
                 'todaySales'    => (int) Sale::active()->whereDate('created_at', today())->sum('total'),
                 'todayCount'    => Sale::active()->whereDate('created_at', today())->count(),
                 'todayItems'    => (float) SaleItem::active()->whereDate('created_at', today())->sum('qty'),
-                'lowStockCount' => Product::where('stock', '<=', 10)->count(),
+                'lowStockCount' => Product::lowStock()->count(),
             ],
             'chart'       => $chart,
             'topProducts' => $topProducts,
-            'lowStock'    => Product::where('stock', '<=', 10)->orderBy('stock')->limit(5)->get(['id', 'name', 'stock', 'unit']),
+            'lowStock'    => Product::lowStock()->orderByRaw('stock / NULLIF(min_stock, 0)')->limit(5)->get(['id', 'name', 'stock', 'min_stock', 'unit']),
             'recent'      => Sale::active()->latest()->limit(5)->get(['id', 'invoice', 'total', 'created_at']),
             'stockList'   => [],
         ]);
@@ -70,7 +70,7 @@ class DashboardController extends Controller
             'lowStock'    => [],
             'recent'      => [],
             //'stockList'   => Product::orderBy('name')->get(['id', 'name', 'stock', 'unit']),
-            'stockList'   => Product::orderBy('name')->get(['id', 'name', 'stock', 'unit', 'icon', 'image_version']),
+            'stockList'   => Product::orderBy('name')->get(['id', 'name', 'stock', 'min_stock', 'unit', 'icon', 'image_version']),
         ]);
     }
 }

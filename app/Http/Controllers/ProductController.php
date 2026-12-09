@@ -41,7 +41,7 @@ class ProductController extends Controller
     {
         $data = $this->validated($request);
 
-        $only = ['name', 'sku', 'barcode', 'price', 'stock', 'unit', 'icon',
+        $only = ['name', 'sku', 'barcode', 'price', 'stock', 'min_stock', 'unit', 'icon',
         'wholesale_price', 'wholesale_min_qty', 'limit_qty', 'limit_period', 'limit_orders'];
 
         // Harga beli hanya boleh diisi owner
@@ -66,7 +66,7 @@ class ProductController extends Controller
     {
         $data = $this->validated($request, $product);
 
-        $fields = Arr::only($data, ['name', 'sku', 'barcode', 'price', 'unit', 'icon',
+        $fields = Arr::only($data, ['name', 'sku', 'barcode', 'price', 'unit', 'icon', 'min_stock',
                             'wholesale_price', 'wholesale_min_qty', 'limit_qty', 'limit_period', 'limit_orders']);
 
         if ($request->user()->role === 'owner') {
@@ -76,7 +76,7 @@ class ProductController extends Controller
         $old = $product->makeVisible('cost_price')->only(array_keys($fields));
         $product->update($fields);
 
-        $changes = Audit::diff($old, $fields, ['name', 'price', 'cost_price', 'wholesale_price', 'wholesale_min_qty', 'limit_qty', 'limit_orders']);
+        $changes = Audit::diff($old, $fields, ['name', 'price', 'cost_price', 'min_stock', 'wholesale_price', 'wholesale_min_qty', 'limit_qty', 'limit_orders']);
         if ($changes) {
             Audit::log('product.update', "Produk {$product->name} diubah: " . implode(', ', array_keys($changes)), $product, $changes);
         }
@@ -149,6 +149,7 @@ class ProductController extends Controller
 
         $data = $request->validate([
             'cost_price' => ['nullable', 'integer', 'min:0', 'max:999999999'],
+            'min_stock'  => ['nullable', 'numeric', 'min:0', 'max:999999'],
             'wholesale_price'   => ['nullable', 'integer', 'min:0', 'max:999999999'],
             'wholesale_min_qty' => ['nullable', 'numeric', 'gt:0', 'max:999999'],
             'limit_orders'      => ['nullable', 'integer', 'min:1', 'max:100'],
@@ -209,7 +210,15 @@ class ProductController extends Controller
             ]);
         }
 
+        $minStock = $data['min_stock'] ?? 10;
+        if (! in_array($data['unit'], Product::DECIMAL_UNITS, true) && floor($minStock) != $minStock) {
+            throw ValidationException::withMessages([
+                'min_stock' => 'Stok minimum untuk satuan ' . $data['unit'] . ' harus bilangan bulat.',
+            ]);
+        }
+
         $data['stock'] = $stock;
+        $data['min_stock'] = $minStock;
         $data['wholesale_min_qty'] = $data['wholesale_min_qty'] ?? 10;
         $data['limit_period']      = $data['limit_period'] ?? 'harian';
 

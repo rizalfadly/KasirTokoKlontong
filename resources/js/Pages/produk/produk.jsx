@@ -41,9 +41,9 @@ function UnitSelect({ label = 'Satuan', value, onChange, error, units = [] }) {
     );
 }
 
-function StockBadge({ stock }) {
+function StockBadge({ stock, min = 10 }) {
     if (stock === 0) return <span className="rounded-full bg-rust/10 px-3 py-1 text-xs font-extrabold text-rust border border-rust/40">Habis</span>;
-    if (stock <= 10)
+    if (stock <= min)
         return <span className="rounded-full bg-yolk/25 px-3 py-1 text-xs font-extrabold text-ink border border-yolk/50">Menipis</span>;
     return <span className="rounded-full bg-stone-100 px-3 py-1 text-xs font-extrabold text-ink border border-stone-300">Aman</span>;
 }
@@ -67,13 +67,13 @@ export default function ProdukIndex({
     const addForm = useForm({
         name: '', sku: '', barcode: '', price: '', stock: '', cost_price: '',
         unit: 'pcs', icon: '', image: '', remove_image: false,
-        wholesale_price: '', wholesale_min_qty: 10, limit_qty: '', limit_period: 'harian', limit_orders: '',
+        wholesale_price: '', wholesale_min_qty: 10, limit_qty: '', limit_period: 'harian', limit_orders: '', min_stock: 10,
     });
 
     const editForm = useForm({
         name: '', sku: '', barcode: '', price: '', stock: '', cost_price: '',
         unit: 'pcs', icon: '', image: '', remove_image: false,
-        wholesale_price: '', wholesale_min_qty: 10, limit_qty: '', limit_period: 'harian', limit_orders: '',
+        wholesale_price: '', wholesale_min_qty: 10, limit_qty: '', limit_period: 'harian', limit_orders: '', min_stock: 10,
     });
     
     const q = search.trim().toLowerCase();
@@ -111,6 +111,7 @@ export default function ProdukIndex({
             limit_qty: p.limit_qty ?? '',
             limit_orders: p.limit_orders ?? '',
             limit_period: p.limit_period ?? 'harian',
+            min_stock: p.min_stock ?? 10,
         });
         setEditing(p);
     }
@@ -239,6 +240,16 @@ export default function ProdukIndex({
                                 onChange={(e) => addForm.setData('unit', e.target.value)}
                                 error={addForm.errors.unit}
                             />
+                            <Field
+                                label="Stok Minimum"
+                                type="number"
+                                min="0"
+                                step={decimalUnits.includes(addForm.data.unit) ? '0.001' : '1'}
+                                value={addForm.data.min_stock}
+                                onChange={(e) => addForm.setData('min_stock', e.target.value)}
+                                error={addForm.errors.min_stock}
+                                hint="Peringatan stok menipis muncul di angka ini."
+                            />
                         </div>
                     </div>
                 </div>
@@ -291,7 +302,7 @@ export default function ProdukIndex({
                                         <div className="text-base font-extrabold leading-snug text-ink">{p.name}</div>
                                         <div className="font-mono text-xs text-stone-600">{p.sku}</div>
                                     </div>
-                                    <StockBadge stock={p.stock} />
+                                    <StockBadge stock={p.stock} min={p.min_stock} />
                                 </div>
 
                                 <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
@@ -400,7 +411,7 @@ export default function ProdukIndex({
                                             {p.stock} <span className="text-xs font-bold text-stone-500 ">{p.unit}</span>
                                         </td>
                                         <td className="py-4 px-3">
-                                            <StockBadge stock={p.stock} />
+                                            <StockBadge stock={p.stock} min={p.min_stock} />
                                         </td>
                                         <td className="py-4 px-3 text-right">
                                             <div className="flex items-center justify-end gap-1.5">
@@ -533,6 +544,16 @@ export default function ProdukIndex({
                                     value={editForm.data.unit}
                                     onChange={(e) => editForm.setData('unit', e.target.value)}
                                     error={editForm.errors.unit}
+                                />
+                                <Field
+                                    label="Stok Minimum"
+                                    type="number"
+                                    min="0"
+                                    step={decimalUnits.includes(editForm.data.unit) ? '0.001' : '1'}
+                                    value={editForm.data.min_stock}
+                                    onChange={(e) => editForm.setData('min_stock', e.target.value)}
+                                    error={editForm.errors.min_stock}
+                                    hint="Peringatan stok menipis muncul di angka ini."
                                 />
                             </div>
 

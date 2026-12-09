@@ -12,7 +12,7 @@ const STATUS = {
     habis: { label: 'Habis', badge: 'bg-rust/10 text-rust border border-rust/40', card: 'border-stone-300 bg-stone-100 opacity-70' },
 };
 
-const statusOf = (stock) => (stock === 0 ? 'habis' : stock <= 10 ? 'menipis' : 'tersedia');
+const statusOf = (p) => (p.stock === 0 ? 'habis' : p.stock <= (p.min_stock ?? 10) ? 'menipis' : 'tersedia');
 
 function sapaan() {
     const h = new Date().getHours();
@@ -53,11 +53,11 @@ export default function GuestDashboard({ stockList }) {
     const [limit, setLimit] = useState(PAGE);
 
     const counts = { tersedia: 0, menipis: 0, habis: 0 };
-    stockList.forEach((p) => counts[statusOf(p.stock)]++);
+    stockList.forEach((p) => counts[statusOf(p)]++);
 
     const q = search.trim().toLowerCase();
     const matched = stockList.filter(
-        (p) => (filter === 'semua' || statusOf(p.stock) === filter) && p.name.toLowerCase().includes(q),
+        (p) => (filter === 'semua' || statusOf(p) === filter) && p.name.toLowerCase().includes(q),
     );
     const shown = matched.slice(0, limit);
 
@@ -148,7 +148,7 @@ export default function GuestDashboard({ stockList }) {
                 <div className="space-y-6">
                     <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
                         {shown.map((p) => {
-                            const key = statusOf(p.stock);
+                            const key = statusOf(p);
                             const st = STATUS[key];
                             return (
                                 <li key={p.id} className={'flex flex-col justify-between rounded-2xl border-2 bg-white p-4 ' + st.card}>

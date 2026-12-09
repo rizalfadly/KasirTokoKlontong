@@ -63,6 +63,7 @@ Route::middleware(['auth', CheckRole::class . ':owner,admin'])->group(function (
     Route::get('/laporan/export', [ReportController::class, 'export']);
     Route::post('/produk/{product}/stok', [StockController::class, 'adjust'])->whereNumber('product');
     Route::get('/buku-stok', [StockController::class, 'index']);
+    Route::get('/belanja', [StockController::class, 'shoppingList']);
     Route::get('/opname', [OpnameController::class, 'index']);
     Route::post('/opname', [OpnameController::class, 'store']);
     Route::get('/opname/{opname}', [OpnameController::class, 'show'])->whereNumber('opname');

@@ -7,9 +7,6 @@ use App\Models\StockMovement;
 
 class StockService
 {
-    // Batas stok menipis (sama dengan yang dipakai di dashboard)
-    private const LOW_STOCK = 10;
-
     // Catat saldo awal produk baru (stok sudah terisi di produknya)
     public static function initial(Product $product, ?int $userId): StockMovement
     {
@@ -79,7 +76,7 @@ class StockService
                 "{$product->name} ({$product->sku}) sudah habis.",
                 '/produk',
             );
-        } elseif ($after <= self::LOW_STOCK && $before > self::LOW_STOCK) {
+        } elseif ($after <= (float) $product->min_stock && $before > (float) $product->min_stock) {
             $left = rtrim(rtrim(number_format($after, 3, ',', ''), '0'), ',');
 
             Notifier::toRoles(

@@ -136,7 +136,7 @@ export default function Dashboard({ stats, chart, topProducts, lowStock, recent,
                     {weekTotal === 0 && <p className="mt-3 text-sm text-stone-600">Belum ada penjualan dalam 7 hari terakhir.</p>}
                 </Panel>
 
-                <Panel title="Stok menipis" action={<PanelLink href="/produk">Kelola</PanelLink>}>
+                <Panel title="Stok menipis" action={<PanelLink href="/belanja">Daftar belanja</PanelLink>}>
                     {lowShown.length === 0 ? (
                         <div className="flex flex-col items-center gap-2 py-8 text-center">
                             <CheckCircle2 className="h-8 w-8 text-[#1B2420]" />
@@ -155,8 +155,8 @@ export default function Dashboard({ stats, chart, topProducts, lowStock, recent,
                                         </div>
                                         <div className="h-2 rounded-full bg-stone-200">
                                             <div
-                                                className={`h-full rounded-full ${p.stock <= 3 ? 'bg-[#B8321F]' : 'bg-[#F5B82E]'}`}
-                                                style={{ width: `${Math.min((p.stock / 10) * 100, 100)}%` }}
+                                                className={`h-full rounded-full ${p.stock <= (p.min_stock || 10) * 0.3 ? 'bg-[#B8321F]' : 'bg-[#F5B82E]'}`}
+                                                style={{ width: `${Math.min((p.stock / Math.max(p.min_stock || 10, 1)) * 100, 100)}%` }}
                                             />
                                         </div>
                                     </li>

@@ -16,7 +16,7 @@ class Product extends Model
     public const DECIMAL_UNITS = ['kilo', 'liter'];
 
     protected $fillable = [
-        'name', 'sku', 'barcode', 'price', 'stock', 'unit', 'icon', 'cost_price',
+        'name', 'sku', 'barcode', 'price', 'stock', 'min_stock', 'unit', 'icon', 'cost_price',
         'wholesale_price', 'wholesale_min_qty', 'limit_qty', 'limit_orders', 'limit_period',
         'limit_orders',
      ];
@@ -26,6 +26,7 @@ class Product extends Model
 
     protected $casts = [
         'stock'             => 'float',
+        'min_stock'         => 'float',
         'wholesale_min_qty' => 'float',
         'limit_qty'         => 'float',
         'limit_orders'      => 'integer',
@@ -54,6 +55,12 @@ class Product extends Model
     public function opnameItems()
     {
         return $this->hasMany(StockOpnameItem::class);
+    }
+
+    // Produk yang stoknya sudah di batas minimumnya sendiri atau di bawahnya
+    public function scopeLowStock($query)
+    {
+        return $query->whereColumn('stock', '<=', 'min_stock');
     }
 
     // SKU otomatis berikutnya: PRD-0001, PRD-0002, ...

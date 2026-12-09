@@ -16,6 +16,16 @@ use App\Support\Period;
 
 class StockController extends Controller
 {
+    // Daftar belanja: produk yang stoknya sudah di batas minimum atau di bawahnya, yang paling kritis dulu
+    public function shoppingList()
+    {
+        return Inertia::render('stok/belanja', [
+            'items' => Product::lowStock()
+                ->orderByRaw('stock / NULLIF(min_stock, 0)')
+                ->get(['id', 'name', 'sku', 'stock', 'min_stock', 'unit']),
+        ]);
+    }
+
     // Stok masuk (owner & admin) atau koreksi ke angka tertentu (owner saja)
     public function adjust(Request $request, Product $product)
     {
