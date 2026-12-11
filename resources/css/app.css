@@ -98,3 +98,25 @@
 .animate-blob3 {
   animation: blobSlow3 18s ease-in-out infinite;
 }
+
+@keyframes bell-shake {
+    0%, 32%, 100% { transform: rotate(0deg); }
+    4%  { transform: rotate(16deg); }
+    8%  { transform: rotate(-14deg); }
+    12% { transform: rotate(12deg); }
+    16% { transform: rotate(-10deg); }
+    20% { transform: rotate(7deg); }
+    24% { transform: rotate(-4deg); }
+    28% { transform: rotate(2deg); }
+}
+
+.bell-shake {
+    transform-origin: 50% 0%;
+    animation: bell-shake 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bell-shake {
+        animation: none;
+    }
+}

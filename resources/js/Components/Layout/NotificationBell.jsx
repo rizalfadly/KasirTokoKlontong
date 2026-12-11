@@ -141,7 +141,10 @@ export default function NotificationBell() {
                 aria-haspopup="true"
                 className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-stone-300 bg-white text-ink transition-colors hover:border-ink"
             >
-                <Bell className="h-5 w-5" strokeWidth={2} />
+                <Bell
+                    className={'h-5 w-5 ' + (data.unread > 0 ? 'bell-shake' : '')}
+                    strokeWidth={2}
+                />
                 {data.unread > 0 && (
                     <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-rust px-1 text-xs font-extrabold text-white">
                         {data.unread > 9 ? '9+' : data.unread}
