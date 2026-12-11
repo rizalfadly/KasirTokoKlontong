@@ -1,5 +1,5 @@
 import { Head, router, Link } from '@inertiajs/react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ClipboardList, UserPlus, ShoppingCart } from 'lucide-react';
 import KasirLayout from '../../Layouts/KasirLayout';
 import { useCart } from '../../Components/Kasir/useCart';
@@ -23,6 +23,22 @@ export default function Grosir({ products, customers, quotas = {}, orders = {}, 
     const [done, setDone] = useState(null);
     const [customerId, setCustomerId] = useState('');
     const [newC, setNewC] = useState(null);
+
+    const scanRef = useRef(null);
+
+    // Scanner mengetik angka: kalau fokus sedang tidak di kolom isian, kembalikan ke kolom scan
+    useEffect(() => {
+        const onKey = (e) => {
+            const t = e.target;
+            const typing =
+                t instanceof HTMLElement &&
+                (['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName) || t.isContentEditable);
+            if (typing || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+            scanRef.current?.focus();
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, []);
 
     const needsCash = method === 'tunai';
     const q = search.trim().toLowerCase();
@@ -62,8 +78,14 @@ export default function Grosir({ products, customers, quotas = {}, orders = {}, 
         if (!code) return;
         const hit = products.find((p) => (p.barcode ?? '').toLowerCase() === code || (p.sku ?? '').toLowerCase() === code);
         if (hit) {
-            add(hit);
-            setScanMsg({ ok: true, text: `Ditambahkan: ${hit.name}` });
+            const inCart = cart.find((i) => i.id === hit.id)?.qty ?? 0;
+            if (inCart >= hit.stock) {
+                setScanMsg({ ok: false, text: `Stok ${hit.name} hanya ${hit.stock} ${hit.unit}, semuanya sudah di keranjang.` });
+            } else {
+                add(hit);
+                const newQty = inCart === 0 ? 1 : inCart + stepOf(hit.unit);
+                setScanMsg({ ok: true, text: `Ditambahkan: ${hit.name} (${newQty} ${hit.unit})` });
+            }
             setSearch('');
         } else if (filtered.length === 0) {
             setScanMsg({ ok: false, text: `Kode "${search.trim()}" tidak ditemukan atau stok habis.` });
@@ -121,6 +143,7 @@ export default function Grosir({ products, customers, quotas = {}, orders = {}, 
             <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3 lg:gap-6">
                 <div className="order-2 rounded-2xl border border-stone-200 bg-white p-4 md:p-6 lg:order-1 lg:col-span-2">
                     <ProductGrid
+                        inputRef={scanRef}
                         products={filtered}
                         cart={cart}
                         search={search}

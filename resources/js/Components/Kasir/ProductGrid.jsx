@@ -2,7 +2,7 @@ import { Search, PackageX, CheckCircle2, TriangleAlert } from 'lucide-react';
 import { num, rp } from '../../lib/format';
 import ProductThumb from '../ProductThumb';
 
-export default function ProductGrid({ products, cart, search, onSearch, onScan, scanMsg, onAdd }) {
+export default function ProductGrid({ products, cart, search, onSearch, onScan, scanMsg, onAdd, inputRef }) {
     return (
         <section className="space-y-4">
             {/* Pencarian & scanner barcode (scanner mengetik kode lalu menekan Enter) */}
@@ -12,6 +12,7 @@ export default function ProductGrid({ products, cart, search, onSearch, onScan, 
                     <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-500" />
                     <input
                         id="kasir-search"
+                        ref={inputRef}
                         type="search"
                         autoComplete="off"
                         autoFocus
