@@ -20,14 +20,35 @@ export default function Belanja({ items }) {
 
     const tanggal = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 
+    // navigator.clipboard hanya ada di koneksi aman (HTTPS atau localhost). Di jaringan toko (http://IP)
+    // dipakai cara cadangan lewat kolom teks tersembunyi.
+    function salinTeks(teks) {
+        if (window.isSecureContext && navigator.clipboard?.writeText) {
+            return navigator.clipboard.writeText(teks);
+        }
+        return new Promise((resolve, reject) => {
+            const ta = document.createElement('textarea');
+            ta.value = teks;
+            ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy') ? resolve() : reject(new Error('gagal'));
+            } catch (e) {
+                reject(e);
+            } finally {
+                document.body.removeChild(ta);
+            }
+        });
+    }
+
     function salin() {
         const teks = [
             `Daftar belanja ${tanggal}`,
             ...items.map((p) => `- ${p.name}: ${num(saran(p))} ${p.unit} (sisa ${num(p.stock)}, minimum ${num(p.min_stock)})`),
         ].join('\n');
 
-        navigator.clipboard
-            ?.writeText(teks)
+        salinTeks(teks)
             .then(() => toast.success('Daftar belanja disalin.'))
             .catch(() => toast.error('Tidak bisa menyalin. Gunakan tombol Cetak.'));
     }
