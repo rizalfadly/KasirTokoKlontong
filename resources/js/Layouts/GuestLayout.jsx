@@ -41,7 +41,7 @@ export default function GuestLayout({ children }) {
             <main className="w-full max-w-sm">{children}</main>
 
             <footer className="mt-10 text-center text-sm text-stone-500">
-                &copy; {new Date().getFullYear()} Dsn Balong Dinding
+                &copy; {new Date().getFullYear()} BRIAN DEVELOPMENT. All rights reserved.
             </footer>
         </div>
     );
